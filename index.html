@@ -221,7 +221,7 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 .m-opts{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
 .calm-t{color:var(--concrete);min-height:44px}
 .calm-t[aria-pressed=true]{color:var(--paper);text-decoration:underline;text-underline-offset:5px}
-html.calm .amb,html.calm .mia picture,html.calm .tk-mia picture{animation:none!important}
+html.calm .amb,html.calm .mia picture,html.calm .vx-mic:before{animation:none!important}
 html.calm .sweep{display:none}
 
 /* menu (tablets and phones) */
@@ -284,36 +284,59 @@ html.calm .sweep{display:none}
 .cn-h{padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .cn-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.4vw,96px);line-height:1.02;letter-spacing:-.022em;max-width:15ch}
 .cn-h .lede{margin-top:30px;max-width:52ch;color:#c9c7c2;font-size:clamp(17px,1.25vw,19px)}
-.convo{position:relative;margin:10vh var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,460px);height:min(82vh,780px);min-height:560px;border:1px solid var(--line);background:var(--ink)}
-.tk-mia{position:relative;overflow:hidden;min-width:0}
-.tk-mia picture{position:absolute;inset:0;display:block;animation:breathe 26s ease-in-out infinite alternate;transform-origin:50% 30%}
-.tk-mia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.tk-mia:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,10,.94) 0,rgba(11,11,10,.35) 38%,transparent 62%)}
-.tk-mia figcaption{position:absolute;left:clamp(22px,3vw,40px);right:clamp(22px,3vw,40px);bottom:clamp(22px,3vw,36px);z-index:3}
-.tk-mia b{display:block;margin-top:14px;font-family:var(--serif);font-weight:300;font-size:clamp(38px,3.4vw,56px);line-height:1;letter-spacing:-.02em}
-.tk-mia figcaption>span{display:block;margin-top:8px;color:#c9c7c2}
-.tk-mia .sig{color:var(--concrete)}
-.tk-live{display:flex;align-items:center;gap:10px;color:#d8d6d1}
-.tk-live i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:live 2.6s ease-in-out infinite}
 @keyframes live{50%{opacity:.25}}
-.tk-v{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.vst{color:#c9c7c2;font-size:10.5px}
-.langs{margin-top:18px;color:var(--concrete);font-size:10.5px}
-.vring{position:absolute;inset:0;z-index:2;pointer-events:none}
-.vring i{position:absolute;left:50%;top:34%;width:52%;aspect-ratio:1;border:1px solid rgba(242,241,238,0);border-radius:50%;transform:translate(-50%,-50%) scale(.85)}
-.convo[data-v=connecting] .vring i,.convo[data-v=live] .vring i{animation:vr 3.6s var(--ease) infinite}
-.convo[data-v=speaking] .vring i{animation:vr 1.8s var(--ease) infinite}
-.vring i:nth-child(2){animation-delay:.6s!important}.vring i:nth-child(3){animation-delay:1.2s!important}
-@keyframes vr{0%{border-color:rgba(242,241,238,.4);transform:translate(-50%,-50%) scale(.85)}100%{border-color:rgba(242,241,238,0);transform:translate(-50%,-50%) scale(1.45)}}
-.tk-dock{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff;border-left:1px solid var(--line)}
-#cw.dock{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;display:flex!important;flex:1;width:100%!important;height:auto!important;min-height:0;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:auto!important;animation:none!important}
-#cw.dock .cw-x{display:none!important}
-.tk-x{display:none;position:absolute;z-index:5;top:calc(16px + env(safe-area-inset-top));left:calc(18px + env(safe-area-inset-left));min-height:44px;padding:0 16px;border:1px solid rgba(242,241,238,.5);background:rgba(11,11,10,.4);font-size:11px}
-.convo.lift{position:fixed;inset:0;margin:0;z-index:350;height:100vh;height:100dvh;min-height:0;border:0;grid-template-columns:minmax(0,1fr) minmax(340px,480px);animation:liftIn .6s var(--ease)}
-.convo.lift .tk-x{display:block}
-.convo.lift,.convo.lift.rv{opacity:1;transform:none;transition:none}
-@keyframes liftIn{from{opacity:0}to{opacity:1}}
-.talk-on #cw-l{opacity:0!important;pointer-events:none!important}
+/* Mia, live by voice */
+.vox{position:relative;margin:10vh var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.6fr);gap:clamp(28px,4.2vw,76px);align-items:end}
+.vx-id{padding-bottom:clamp(8px,2vh,26px);min-width:0}
+.vx-live{display:flex;align-items:center;gap:10px;color:#d8d6d1;font-size:10.5px}
+.vx-live i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:live 2.6s ease-in-out infinite}
+.vx-n{margin-top:22px;font-family:var(--serif);font-weight:300;font-size:clamp(64px,7vw,120px);line-height:.92;letter-spacing:-.03em}
+.vx-role{margin-top:14px;color:#c9c7c2;font-size:11px}
+.vx-p{margin-top:28px;max-width:34ch;color:#c9c7c2;font-size:clamp(16px,1.15vw,18px);line-height:1.6}
+.vx-langs{margin-top:22px;color:var(--concrete);font-size:10.5px}
+.vox .sig{margin-top:8px;color:var(--concrete);font-size:10.5px}
+.vx-alt{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--concrete)}
+.vx-alt button{color:var(--paper);border-bottom:1px solid rgba(242,241,238,.45);padding:8px 0 4px;margin-left:4px;font-size:14px}
+.vx-alt button:hover{border-bottom-color:var(--paper)}
+.vx-stage{position:relative;min-width:0;height:min(86vh,820px);min-height:600px;border:1px solid var(--line);background:radial-gradient(ellipse 72% 58% at 50% 40%,#161615 0,var(--ink) 72%);overflow:hidden;isolation:isolate}
+.vx-sph{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vx-stage .cm{position:absolute;z-index:2;width:16px;height:16px;border:0 solid rgba(242,241,238,.6)}
+.vx-stage .c1{top:10px;left:10px;border-top-width:1px;border-left-width:1px}.vx-stage .c2{top:10px;right:10px;border-top-width:1px;border-right-width:1px}
+.vx-stage .c3{bottom:10px;left:10px;border-bottom-width:1px;border-left-width:1px}.vx-stage .c4{bottom:10px;right:10px;border-bottom-width:1px;border-right-width:1px}
+.vx-top,.vx-bot{position:absolute;z-index:3;left:clamp(22px,2.4vw,36px);right:clamp(22px,2.4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:10.5px;color:var(--concrete)}
+.vx-top{top:clamp(20px,2.4vw,32px)}.vx-bot{bottom:clamp(20px,2.4vw,32px)}
+.vx-st{display:inline-flex;align-items:center;gap:9px;color:#d8d6d1}
+.vx-st i{width:6px;height:6px;border-radius:50%;background:var(--concrete);transition:background .5s var(--ease)}
+.vox[data-s=connecting] .vx-st i{background:var(--paper);animation:live 1s ease-in-out infinite}
+.vox[data-s=listening] .vx-st i,.vox[data-s=thinking] .vx-st i,.vox[data-s=speaking] .vx-st i{background:var(--paper)}
+.vx-ctl{position:absolute;z-index:3;left:0;right:0;bottom:clamp(58px,8vh,84px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px}
+.vx-say{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(30px,2.7vw,42px);line-height:1.05;letter-spacing:-.012em;min-height:1.1em;transition:opacity .32s var(--ease),transform .32s var(--ease)}
+.vx-say.sw{opacity:0;transform:translateY(7px)}
+.vx-hint{margin-top:10px;min-height:15px;font-size:10.5px;color:var(--concrete);transition:opacity .4s}
+.vx-btns{position:relative;margin-top:24px;display:flex;align-items:center;justify-content:center}
+.vx-mic{position:relative;width:78px;height:78px;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease),transform .3s var(--ease)}
+.vx-mic svg{position:relative;z-index:1;width:26px;height:26px}
+.vx-mic .x{display:none}
+.vx-mic:hover{transform:scale(1.04)}
+.vx-mic:focus-visible,.vx-end:focus-visible,.vx-alt button:focus-visible{outline:2px solid var(--paper);outline-offset:5px}
+.vx-mic:before{content:"";position:absolute;inset:-11px;border-radius:50%;border:1px solid rgba(242,241,238,.45);animation:vxr 3.4s var(--ease) infinite;pointer-events:none}
+@keyframes vxr{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.42)}}
+.vx-mic .lv{position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(242,241,238,.75);transform:scale(calc(1 + var(--in,0) * .45));opacity:calc(.18 + var(--in,0) * .9);pointer-events:none;display:none}
+.vox:not([data-s=off]) .vx-mic{background:rgba(11,11,10,.35);color:var(--paper);box-shadow:inset 0 0 0 1px rgba(242,241,238,.75)}
+.vox:not([data-s=off]) .vx-mic:before{animation:none;opacity:0}
+.vox:not([data-s=off]) .vx-mic .m{display:none}.vox:not([data-s=off]) .vx-mic .x{display:block}
+.vox[data-s=listening] .vx-mic .lv,.vox[data-s=thinking] .vx-mic .lv{display:block}
+.vox[data-s=connecting] .vx-mic:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;border-top-color:var(--paper);animation:vxs 1.1s linear infinite}
+@keyframes vxs{to{transform:rotate(1turn)}}
+.vx-end{position:absolute;left:calc(50% + 39px + 18px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(242,241,238,.4);border-radius:22px;font-size:10.5px;color:var(--paper);white-space:nowrap;transition:border-color .3s,opacity .4s var(--ease)}
+.vx-end svg{width:11px;height:11px}
+.vx-end:hover{border-color:var(--paper)}
+.vx-end[hidden]{display:none}
+.vx-tm{margin-top:16px;min-height:15px;font-size:10.5px;color:var(--concrete);font-variant-numeric:tabular-nums}
+.vx-msg{margin-top:6px;max-width:46ch;min-height:20px;font-size:13.5px;line-height:1.5;color:#c9c7c2}
+.vx-book{margin-top:12px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--paper);color:var(--ink);font-size:11px}
+.vx-book[hidden]{display:none}
+#cw-mic{display:none!important}
 .faq{margin:16vh var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:1fr 1.6fr;gap:6vw}
 .faq h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.6vw,42px);letter-spacing:-.015em;line-height:1.1}
 .faq details{border-top:1px solid var(--line);padding:22px 0}
@@ -446,13 +469,10 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
 }
 @media (max-width:980px){#hdr nav,#hdr .lng{display:none}.mb{display:inline-flex;align-items:center}}
 @media (max-width:900px){
- .convo{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:0}
- .tk-mia{height:min(62vh,640px)}
- .tk-dock{height:min(78vh,680px);border-left:0;border-top:1px solid var(--line)}
- .convo.lift{grid-template-columns:1fr;grid-template-rows:minmax(0,34%) minmax(0,1fr);height:100dvh}
- .convo.lift .tk-mia{height:auto}
- .convo.lift .tk-dock{height:auto}
- .convo.lift .tk-mia figcaption .tk-v,.convo.lift .tk-mia .langs,.convo.lift .tk-mia .sig{display:none}
+ .vox{grid-template-columns:1fr;gap:44px;align-items:start}
+ .vx-id{padding-bottom:0}
+ .vx-p{max-width:46ch}
+ .vx-stage{height:min(80svh,780px);min-height:560px}
 }
 @media (max-width:820px){
  body{font-size:16px}
@@ -465,9 +485,12 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
 }
 @media (max-width:699px){
  .snd-t{display:none}
- .convo{margin-left:0;margin-right:0;border-left:0;border-right:0}
- .tk-mia{height:58svh}
- .tk-dock{height:76svh}
+ .vox{margin-left:0;margin-right:0;gap:36px}
+ .vx-id{padding:0 var(--gut)}
+ .vx-n{font-size:clamp(64px,19vw,88px)}
+ .vx-stage{border-left:0;border-right:0;height:calc(100svh - 76px);min-height:540px;max-height:760px}
+ .vx-ctl{bottom:62px}
+ .vx-end{left:auto;right:calc(50% + 39px + 14px)}
  .mk-bg{width:100%}
  .mk-bg img{opacity:.2;object-position:30% 30%}
  #hdr .lng{display:none}
@@ -488,14 +511,23 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
 }
 @media (pointer:coarse){.hint{display:block}}
 @media (pointer:coarse){.lng button{min-width:40px;min-height:44px}.faq summary{min-height:44px;align-items:center}}
-/* phones in landscape: the conversation sits beside Mia (kept last so it wins) */
+/* phones in landscape: Mia's identity beside the voice stage (kept last so it wins) */
 @media (max-height:520px) and (orientation:landscape){
- .convo,.convo.lift{display:flex;align-items:stretch;height:100vh;height:100dvh;min-height:0;background:var(--ink)}
- .tk-mia{flex:0 0 40%}
- .tk-dock{flex:1 1 auto}
- .tk-mia,.convo.lift .tk-mia{height:100vh;height:100dvh}
- .tk-dock,.convo.lift .tk-dock{height:100vh;height:100dvh;border-top:0;border-left:1px solid var(--line)}
- .tk-mia figcaption .tk-v,.tk-mia .langs,.tk-mia .sig,.tk-live{display:none}
+ .vox{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;margin-left:0;margin-right:0;align-items:stretch}
+ .vx-id{padding:calc(14px + env(safe-area-inset-top)) 24px 14px var(--gut);align-self:center}
+ .vx-n{font-size:56px;margin-top:12px}
+ .vx-p,.vox .sig{display:none}
+ .vx-alt{margin-top:18px}
+ .vx-stage{height:100vh;height:100dvh;min-height:0;border-right:0}
+ .vx-ctl{bottom:18px}
+ .vx-top,.vx-bot,.vx-stage .cm{display:none}
+ .vx-say{font-size:26px}
+ .vx-hint{display:none}
+ .vx-btns{margin-top:12px}
+ .vx-mic{width:62px;height:62px}
+ .vx-end{left:calc(50% + 31px + 14px)}
+ .vx-tm{margin-top:8px}
+ .vx-msg{max-width:34ch;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.rvp{opacity:1;transform:none}.mia img{opacity:1}html{scroll-behavior:auto}}
 #cw-mic,#voiceGo,.vst{display:none!important}
@@ -543,7 +575,7 @@ n.textContent='Preview · Live conversation with Mia is available on the product
   <a href="#connect" data-i="n7">Connect</a>
   <a href="https://miamiix.one/about/" rel="noopener" data-i="n6">About</a>
  </nav>
- <div class="acts"><button class="cta f" data-chat><span data-i="talk">Talk to Mia</span> <span class="ar" aria-hidden="true">→</span></button></div>
+ <div class="acts"><a class="cta f" href="#talk" data-voice><span data-i="voice">Speak with Mia</span> <span class="ar" aria-hidden="true">→</span></a></div>
  <div class="m-opts"><div class="lng" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="pt">PT</button><button data-l="es">ES</button></div><button class="calm-t mono" type="button" aria-pressed="false" data-i="calm">Calm motion</button></div>
 </div>
 
@@ -566,7 +598,7 @@ n.textContent='Preview · Live conversation with Mia is available on the product
     <p class="ch mono in"><b data-i="c1">Chapter I · Presence</b></p>
     <h1 id="h1" class="in"><span class="brand">Miami iX</span><span data-i="h1">Digital Structures for High-Ticket Businesses.</span></h1>
     <p class="lede in" data-i="l1">Architecture is the profession. Technology is the tool. Transformation is the product.</p>
-    <div class="acts in"><button class="cta f" data-chat><span data-i="talk">Talk to Mia</span> <span class="ar" aria-hidden="true">→</span></button></div>
+    <div class="acts in"><a class="cta f" href="#talk" data-voice><span data-i="voice">Speak with Mia</span> <span class="ar" aria-hidden="true">→</span></a></div>
    </div>
    <div class="band b2">
     <p class="role rvp">Mia — Digital Intelligence Executive</p>
@@ -717,22 +749,30 @@ n.textContent='Preview · Live conversation with Mia is available on the product
   <h2 id="h2e" class="rv" data-i="h2e">Every structure begins with a conversation.</h2>
   <p class="lede rv" data-i="l6">Tell Mia about your company. She will understand what you need and arrange a private evaluation with our team. In 30 minutes, we look at how your company receives and conducts each opportunity, and tell you, honestly, if a structure belongs there.</p>
  </div>
- <div class="talk-ph"></div>
- <div id="talk" class="convo rv" data-v="off">
-  <button class="tk-x mono" type="button" data-i="mx">Close</button>
-  <figure class="tk-mia">
-   <picture><source media="(max-width: 699px)" srcset="img/c/06-conversa-720.jpg"><img src="img/c/06-conversa.jpg" width="1122" height="1402" alt="Mia, Digital Intelligence Executive of Miami iX, looking at the camera." data-i-alt="alt3" loading="lazy" decoding="async"></picture>
-   <div class="vring" aria-hidden="true"><i></i><i></i><i></i></div>
-   <figcaption>
-    <p class="mono tk-live"><i></i><span data-i="tkl">Client Relations · Live</span></p>
-    <b>Mia</b>
-    <span class="mono">Digital Intelligence Executive</span>
-    <span class="mono sig">Mia closes deals.</span>
-    <div class="tk-v"><button class="cta" id="voiceGo" type="button"><span data-i="voice">Speak with Mia</span></button><span class="vst mono" aria-live="polite"></span></div>
-    <p class="langs mono">English · Português · Español</p>
-   </figcaption>
-  </figure>
-  <div class="tk-dock"></div>
+ <div id="talk" class="vox rv" data-s="off">
+  <div class="vx-id">
+   <p class="mono vx-live"><i></i><span data-i="tkl">Client Relations · Live</span></p>
+   <h3 class="vx-n" id="vxN">Mia</h3>
+   <p class="mono vx-role">Digital Intelligence Executive</p>
+   <p class="vx-p" data-i="vxp">A conversation by voice, in real time. Speak naturally, in English, Portuguese or Spanish. Mia listens, understands and answers in her own voice.</p>
+   <p class="mono vx-langs">English · Português · Español</p>
+   <p class="mono sig">Mia closes deals.</p>
+   <p class="vx-alt"><span data-i="vxa">Prefer to write?</span> <button type="button" data-chat data-i="vxc">Open the chat</button></p>
+  </div>
+  <div class="vx-stage" role="group" aria-labelledby="vxN">
+   <i class="cm c1" aria-hidden="true"></i><i class="cm c2" aria-hidden="true"></i><i class="cm c3" aria-hidden="true"></i><i class="cm c4" aria-hidden="true"></i>
+   <canvas class="vx-sph" aria-hidden="true"></canvas>
+   <div class="vx-top mono"><span data-i="vxt">Mia · Voice</span><span class="vx-st"><i></i><b>Ready</b></span></div>
+   <div class="vx-ctl">
+    <p class="vx-say" aria-live="polite"><span>Ready</span></p>
+    <p class="mono vx-hint"></p>
+    <div class="vx-btns"><button type="button" class="vx-mic" aria-label="Start a voice conversation with Mia"><i class="lv" aria-hidden="true"></i><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button type="button" class="vx-end mono" hidden><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg><span>End</span></button></div>
+    <p class="mono vx-tm"></p>
+    <p class="vx-msg" aria-live="polite"></p>
+    <a class="vx-book mono" target="_blank" rel="noopener" hidden></a>
+   </div>
+   <div class="vx-bot mono"><span data-i="vxr">Real-time conversation</span><span>EN · PT · ES</span></div>
+  </div>
  </div>
 
  <div class="faq">
@@ -759,8 +799,8 @@ n.textContent='Preview · Live conversation with Mia is available on the product
 <script>
 /* i18n — EN is the source in the markup */
 (()=>{const T={
-pt:{skip:"Ir para o conteúdo",n2:"Arquitetura",n3:"Inteligência",n4:"Mercados",n5:"Transformação",n6:"Sobre",req:"Solicitar acesso",c1:"Capítulo I · Presença",h1:"Estruturas digitais para negócios high-ticket.",l1:"A arquitetura é a profissão. A tecnologia é a ferramenta. A transformação é o produto.",talk:"Fale com a Mia",closes:"A inteligência dentro da arquitetura.",l2:"A Miami iX projeta a estrutura. A Mia recebe cada cliente dentro dela, em inglês, espanhol ou português, e conduz cada conversa com o cuidado que uma decisão significativa exige.",scroll:"Role",c2:"Capítulo II · Arquitetura",h2a:"Nosso princípio",p1:"A arquitetura é a profissão.",p2:"A tecnologia é a ferramenta.",p3:"A transformação é o produto.",post:"<b>Uma estrutura digital não é um website.</b> É a arquitetura de como uma empresa é encontrada, compreendida, confiável e escolhida.",f1:"Identidade",f1d:"quem você é, visível",f2:"Experiência",f2d:"como você é percebido",f3:"Inteligência",f3d:"como cada cliente é recebido",f4:"Processo comercial",f4d:"como os acordos acontecem",c3:"Capítulo III · Inteligência",h2b:"Acompanhe uma oportunidade dentro de uma estrutura.",l3:"A mesma cliente. A mesma noite. Duas formas de construir uma empresa. Escolha uma e acompanhe a oportunidade da primeira mensagem a um relacionamento duradouro.",ill:"Sequência ilustrativa de uma estrutura. Cada uma é projetada para uma única empresa.",c4:"Capítulo IV · Negócios high-ticket",h2c:"Feito para negócios em que cada decisão é significativa.",l4:"Nossas estruturas atendem empresas cujas vendas dependem de confiança, autoridade, apresentação e relacionamento. Cada mercado recebe a própria arquitetura.",m1:"Imóveis de luxo e comerciais",m1d:"Imóveis, empreendimentos e portfólios apresentados com a autoridade que exigem.",m2:"Construção e prestadores",m2d:"Obras, serviços residenciais e projetos em que o orçamento é só o começo.",m3:"Energia solar",m3d:"Decisões longas, acompanhadas em cada dúvida até a assinatura.",m4:"Automotivo",m4d:"Contatos recebidos, qualificados e levados ao showroom.",m5:"Seguros",m5d:"Apólices de valor significativo, explicadas com clareza e paciência.",m6:"Saúde premium",m6d:"Pacientes recebidos com discrição, no próprio idioma.",m7:"Clínicas de estética",m7d:"Consultas que começam antes da primeira visita.",m8:"Outros negócios high-ticket",m8d:"Se cada cliente representa um valor significativo, fale com a Mia.",c5:"Capítulo V · Transformação",h2d:"O que construímos",x1:"Não é mais uma contratação.",x2:"Não é uma agência.",x3:"Não é mais uma ferramenta.",x4:"É uma estrutura.",s1:"Avaliar",s1p:"Numa conversa privada, estudamos a sua empresa e decidimos se uma estrutura faz sentido ali.",s2:"Projetar",s2p:"Cada departamento é projetado em torno de como a sua empresa já funciona.",s3:"Construir",s3p:"Cada departamento é construído dentro da sua empresa, em inglês, espanhol e português.",s4:"Conduzir",s4p:"Todos os dias, a Miami iX conduz a estrutura. Você aprova. Você assina.",cond:"Cada estrutura é projetada e conduzida pela Miami iX.",fy:"Uma estrutura faz sentido em empresas…",fy1:"com uma oferta comprovada.",fy2:"em que cada cliente representa um valor significativo.",fy3:"cujo dono quer liderar, não carregar tudo.",fn:"Não faz sentido em empresas…",fn1:"que ainda estão descobrindo o que oferecem.",fn2:"que procuram uma solução rápida.",fn3:"que querem gerenciar cada etapa sozinhas.",c6:"Capítulo VI · Conexão",h2e:"Toda estrutura começa com uma conversa.",l6:"Conte à Mia sobre a sua empresa. Ela vai entender o que você precisa e agendar uma avaliação privada com a nossa equipe. Em 30 minutos, olhamos como a sua empresa recebe e conduz cada oportunidade e dizemos, com honestidade, se uma estrutura faz sentido ali.",dk:"O primeiro departamento da sua estrutura já está trabalhando. Escreva ou fale. Ela responde agora.",type:"Escrever para a Mia",voice:"Falar com a Mia",fq:"Perguntas, respondidas.",q1:"Ninguém conhece meu negócio como eu.",a1:"Exatamente. Cada estrutura é projetada em torno de como a sua empresa já fecha, e nada é assinado sem você.",q2:"Vou precisar gerenciar alguma coisa?",a2:"Não. A Miami iX conduz a estrutura todos os dias. Você aprova e assina.",q3:"Funciona à noite e nos fins de semana?",a3:"Sim. Os clientes são recebidos de dia ou de noite, em inglês, espanhol ou português.",q4:"A Mia é uma pessoa?",a4:"Não. A Mia é uma IA, a Digital Intelligence Executive da Miami iX, e a primeira integrante da estrutura que você vai conhecer.",q5:"Quanto custa uma estrutura assim?",a5:"Cada estrutura é projetada para uma empresa, por isso não existe tabela de preços. Conversamos sobre isso na avaliação privada, quando soubermos do que a sua empresa precisa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidade",tm:"Termos",alt1:"Mia, Digital Intelligence Executive da Miami iX, de blazer preto sobre fundo escuro.",alt2:"Mia à mesa, apresentando uma pasta de contrato.",mt:"Um negócio com ferramentas digitais",ma:"Um negócio com arquitetura digital",dl:"Demonstração conceitual · Cliente fictícia · Não é um sistema real",dh:"Toque ou deslize para passar de uma etapa a outra.",mn:"Menu",mx:"Fechar",n7:"Conexão",fp:"A arquitetura é a profissão.",snd:"Som",calm:"Movimento suave",tkl:"Client Relations · Ao vivo",alt3:"Mia, Digital Intelligence Executive da Miami iX, olhando para a câmera."},
-es:{skip:"Ir al contenido",n2:"Arquitectura",n3:"Inteligencia",n4:"Mercados",n5:"Transformación",n6:"Nosotros",req:"Solicitar acceso",c1:"Capítulo I · Presencia",h1:"Estructuras digitales para negocios high-ticket.",l1:"La arquitectura es la profesión. La tecnología es la herramienta. La transformación es el producto.",talk:"Habla con Mia",closes:"La inteligencia dentro de la arquitectura.",l2:"Miami iX diseña la estructura. Mia recibe a cada cliente dentro de ella, en inglés, español o portugués, y conduce cada conversación con el cuidado que merece una decisión significativa.",scroll:"Desliza",c2:"Capítulo II · Arquitectura",h2a:"Nuestro principio",p1:"La arquitectura es la profesión.",p2:"La tecnología es la herramienta.",p3:"La transformación es el producto.",post:"<b>Una estructura digital no es un sitio web.</b> Es la arquitectura de cómo una empresa es encontrada, comprendida, considerada confiable y elegida.",f1:"Identidad",f1d:"quién es usted, visible",f2:"Experiencia",f2d:"cómo es percibido",f3:"Inteligencia",f3d:"cómo se recibe a cada cliente",f4:"Proceso comercial",f4d:"cómo se alcanzan los acuerdos",c3:"Capítulo III · Inteligencia",h2b:"Siga una oportunidad dentro de una estructura.",l3:"La misma clienta. La misma noche. Dos formas de construir una empresa. Elija una y siga la oportunidad desde el primer mensaje hasta una relación duradera.",ill:"Secuencia ilustrativa de una estructura. Cada una se diseña para una sola empresa.",c4:"Capítulo IV · Negocios high-ticket",h2c:"Hecho para negocios donde cada decisión es significativa.",l4:"Nuestras estructuras sirven a empresas cuyas ventas dependen de la confianza, la autoridad, la presentación y las relaciones. Cada mercado recibe su propia arquitectura.",m1:"Bienes raíces de lujo y comerciales",m1d:"Propiedades, desarrollos y portafolios presentados con la autoridad que exigen.",m2:"Construcción y contratistas",m2d:"Obras, servicios residenciales y proyectos donde el presupuesto es solo el comienzo.",m3:"Energía solar",m3d:"Decisiones largas, acompañadas en cada duda hasta la firma.",m4:"Automotriz",m4d:"Consultas recibidas, calificadas y llevadas al showroom.",m5:"Seguros",m5d:"Pólizas de valor significativo, explicadas con claridad y paciencia.",m6:"Salud premium",m6d:"Pacientes recibidos con discreción, en su propio idioma.",m7:"Clínicas estéticas",m7d:"Consultas que comienzan antes de la primera visita.",m8:"Otros negocios high-ticket",m8d:"Si cada cliente representa un valor significativo, hable con Mia.",c5:"Capítulo V · Transformación",h2d:"Lo que construimos",x1:"No es otra contratación.",x2:"No es una agencia.",x3:"No es otra herramienta.",x4:"Es una estructura.",s1:"Evaluar",s1p:"En una conversación privada, estudiamos su empresa y decidimos si una estructura tiene sentido allí.",s2:"Diseñar",s2p:"Cada departamento se diseña en torno a cómo su empresa ya funciona.",s3:"Construir",s3p:"Cada departamento se construye dentro de su empresa, en inglés, español y portugués.",s4:"Conducir",s4p:"Cada día, Miami iX conduce la estructura. Usted aprueba. Usted firma.",cond:"Cada estructura es diseñada y conducida por Miami iX.",fy:"Una estructura tiene sentido en empresas…",fy1:"con una oferta comprobada.",fy2:"donde cada cliente representa un valor significativo.",fy3:"cuyo dueño quiere liderar, no cargar con todo.",fn:"No tiene sentido en empresas…",fn1:"que todavía están descubriendo lo que ofrecen.",fn2:"que buscan una solución rápida.",fn3:"que quieren gestionar cada paso por sí mismas.",c6:"Capítulo VI · Conexión",h2e:"Toda estructura comienza con una conversación.",l6:"Cuéntele a Mia sobre su empresa. Ella entenderá lo que necesita y coordinará una evaluación privada con nuestro equipo. En 30 minutos, miramos cómo su empresa recibe y conduce cada oportunidad y le decimos, con honestidad, si una estructura tiene sentido allí.",dk:"El primer departamento de su estructura ya está trabajando. Escriba o hable. Ella responde ahora.",type:"Escribir a Mia",voice:"Hablar con Mia",fq:"Preguntas, respondidas.",q1:"Nadie conoce mi negocio como yo.",a1:"Exacto. Cada estructura se diseña en torno a cómo su empresa ya cierra, y nada se firma sin usted.",q2:"¿Tengo que gestionar algo?",a2:"No. Miami iX conduce la estructura cada día. Usted aprueba y firma.",q3:"¿Funciona de noche y los fines de semana?",a3:"Sí. Los clientes son recibidos de día o de noche, en inglés, español o portugués.",q4:"¿Mia es una persona?",a4:"No. Mia es una IA, la Digital Intelligence Executive de Miami iX, y la primera integrante de la estructura que conocerá.",q5:"¿Cuánto cuesta una estructura así?",a5:"Cada estructura se diseña para una empresa, por eso no hay lista de precios. Lo conversamos en la evaluación privada, cuando sepamos qué necesita su empresa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidad",tm:"Términos",alt1:"Mia, Digital Intelligence Executive de Miami iX, con blazer negro sobre fondo oscuro.",alt2:"Mia en un escritorio, presentando una carpeta de contrato.",mt:"Un negocio con herramientas digitales",ma:"Un negocio con arquitectura digital",dl:"Demostración conceptual · Clienta ficticia · No es un sistema real",dh:"Toque o deslice para pasar de una etapa a otra.",mn:"Menú",mx:"Cerrar",n7:"Contacto",fp:"La arquitectura es la profesión.",snd:"Sonido",calm:"Movimiento suave",tkl:"Client Relations · En vivo",alt3:"Mia, Digital Intelligence Executive de Miami iX, mirando a la cámara."}};
+pt:{skip:"Ir para o conteúdo",n2:"Arquitetura",n3:"Inteligência",n4:"Mercados",n5:"Transformação",n6:"Sobre",req:"Solicitar acesso",c1:"Capítulo I · Presença",h1:"Estruturas digitais para negócios high-ticket.",l1:"A arquitetura é a profissão. A tecnologia é a ferramenta. A transformação é o produto.",talk:"Fale com a Mia",closes:"A inteligência dentro da arquitetura.",l2:"A Miami iX projeta a estrutura. A Mia recebe cada cliente dentro dela, em inglês, espanhol ou português, e conduz cada conversa com o cuidado que uma decisão significativa exige.",scroll:"Role",c2:"Capítulo II · Arquitetura",h2a:"Nosso princípio",p1:"A arquitetura é a profissão.",p2:"A tecnologia é a ferramenta.",p3:"A transformação é o produto.",post:"<b>Uma estrutura digital não é um website.</b> É a arquitetura de como uma empresa é encontrada, compreendida, confiável e escolhida.",f1:"Identidade",f1d:"quem você é, visível",f2:"Experiência",f2d:"como você é percebido",f3:"Inteligência",f3d:"como cada cliente é recebido",f4:"Processo comercial",f4d:"como os acordos acontecem",c3:"Capítulo III · Inteligência",h2b:"Acompanhe uma oportunidade dentro de uma estrutura.",l3:"A mesma cliente. A mesma noite. Duas formas de construir uma empresa. Escolha uma e acompanhe a oportunidade da primeira mensagem a um relacionamento duradouro.",ill:"Sequência ilustrativa de uma estrutura. Cada uma é projetada para uma única empresa.",c4:"Capítulo IV · Negócios high-ticket",h2c:"Feito para negócios em que cada decisão é significativa.",l4:"Nossas estruturas atendem empresas cujas vendas dependem de confiança, autoridade, apresentação e relacionamento. Cada mercado recebe a própria arquitetura.",m1:"Imóveis de luxo e comerciais",m1d:"Imóveis, empreendimentos e portfólios apresentados com a autoridade que exigem.",m2:"Construção e prestadores",m2d:"Obras, serviços residenciais e projetos em que o orçamento é só o começo.",m3:"Energia solar",m3d:"Decisões longas, acompanhadas em cada dúvida até a assinatura.",m4:"Automotivo",m4d:"Contatos recebidos, qualificados e levados ao showroom.",m5:"Seguros",m5d:"Apólices de valor significativo, explicadas com clareza e paciência.",m6:"Saúde premium",m6d:"Pacientes recebidos com discrição, no próprio idioma.",m7:"Clínicas de estética",m7d:"Consultas que começam antes da primeira visita.",m8:"Outros negócios high-ticket",m8d:"Se cada cliente representa um valor significativo, fale com a Mia.",c5:"Capítulo V · Transformação",h2d:"O que construímos",x1:"Não é mais uma contratação.",x2:"Não é uma agência.",x3:"Não é mais uma ferramenta.",x4:"É uma estrutura.",s1:"Avaliar",s1p:"Numa conversa privada, estudamos a sua empresa e decidimos se uma estrutura faz sentido ali.",s2:"Projetar",s2p:"Cada departamento é projetado em torno de como a sua empresa já funciona.",s3:"Construir",s3p:"Cada departamento é construído dentro da sua empresa, em inglês, espanhol e português.",s4:"Conduzir",s4p:"Todos os dias, a Miami iX conduz a estrutura. Você aprova. Você assina.",cond:"Cada estrutura é projetada e conduzida pela Miami iX.",fy:"Uma estrutura faz sentido em empresas…",fy1:"com uma oferta comprovada.",fy2:"em que cada cliente representa um valor significativo.",fy3:"cujo dono quer liderar, não carregar tudo.",fn:"Não faz sentido em empresas…",fn1:"que ainda estão descobrindo o que oferecem.",fn2:"que procuram uma solução rápida.",fn3:"que querem gerenciar cada etapa sozinhas.",c6:"Capítulo VI · Conexão",h2e:"Toda estrutura começa com uma conversa.",l6:"Conte à Mia sobre a sua empresa. Ela vai entender o que você precisa e agendar uma avaliação privada com a nossa equipe. Em 30 minutos, olhamos como a sua empresa recebe e conduz cada oportunidade e dizemos, com honestidade, se uma estrutura faz sentido ali.",dk:"O primeiro departamento da sua estrutura já está trabalhando. Escreva ou fale. Ela responde agora.",type:"Escrever para a Mia",voice:"Falar com a Mia",fq:"Perguntas, respondidas.",q1:"Ninguém conhece meu negócio como eu.",a1:"Exatamente. Cada estrutura é projetada em torno de como a sua empresa já fecha, e nada é assinado sem você.",q2:"Vou precisar gerenciar alguma coisa?",a2:"Não. A Miami iX conduz a estrutura todos os dias. Você aprova e assina.",q3:"Funciona à noite e nos fins de semana?",a3:"Sim. Os clientes são recebidos de dia ou de noite, em inglês, espanhol ou português.",q4:"A Mia é uma pessoa?",a4:"Não. A Mia é uma IA, a Digital Intelligence Executive da Miami iX, e a primeira integrante da estrutura que você vai conhecer.",q5:"Quanto custa uma estrutura assim?",a5:"Cada estrutura é projetada para uma empresa, por isso não existe tabela de preços. Conversamos sobre isso na avaliação privada, quando soubermos do que a sua empresa precisa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidade",tm:"Termos",alt1:"Mia, Digital Intelligence Executive da Miami iX, de blazer preto sobre fundo escuro.",alt2:"Mia à mesa, apresentando uma pasta de contrato.",mt:"Um negócio com ferramentas digitais",ma:"Um negócio com arquitetura digital",dl:"Demonstração conceitual · Cliente fictícia · Não é um sistema real",dh:"Toque ou deslize para passar de uma etapa a outra.",mn:"Menu",mx:"Fechar",n7:"Conexão",fp:"A arquitetura é a profissão.",snd:"Som",calm:"Movimento suave",tkl:"Client Relations · Ao vivo",alt3:"Mia, Digital Intelligence Executive da Miami iX, olhando para a câmera.",vxp:"Uma conversa por voz, em tempo real. Fale naturalmente, em inglês, português ou espanhol. A Mia ouve, entende e responde com a própria voz.",vxa:"Prefere escrever?",vxc:"Abrir o chat",vxt:"Mia · Voz",vxr:"Conversa em tempo real"},
+es:{skip:"Ir al contenido",n2:"Arquitectura",n3:"Inteligencia",n4:"Mercados",n5:"Transformación",n6:"Nosotros",req:"Solicitar acceso",c1:"Capítulo I · Presencia",h1:"Estructuras digitales para negocios high-ticket.",l1:"La arquitectura es la profesión. La tecnología es la herramienta. La transformación es el producto.",talk:"Habla con Mia",closes:"La inteligencia dentro de la arquitectura.",l2:"Miami iX diseña la estructura. Mia recibe a cada cliente dentro de ella, en inglés, español o portugués, y conduce cada conversación con el cuidado que merece una decisión significativa.",scroll:"Desliza",c2:"Capítulo II · Arquitectura",h2a:"Nuestro principio",p1:"La arquitectura es la profesión.",p2:"La tecnología es la herramienta.",p3:"La transformación es el producto.",post:"<b>Una estructura digital no es un sitio web.</b> Es la arquitectura de cómo una empresa es encontrada, comprendida, considerada confiable y elegida.",f1:"Identidad",f1d:"quién es usted, visible",f2:"Experiencia",f2d:"cómo es percibido",f3:"Inteligencia",f3d:"cómo se recibe a cada cliente",f4:"Proceso comercial",f4d:"cómo se alcanzan los acuerdos",c3:"Capítulo III · Inteligencia",h2b:"Siga una oportunidad dentro de una estructura.",l3:"La misma clienta. La misma noche. Dos formas de construir una empresa. Elija una y siga la oportunidad desde el primer mensaje hasta una relación duradera.",ill:"Secuencia ilustrativa de una estructura. Cada una se diseña para una sola empresa.",c4:"Capítulo IV · Negocios high-ticket",h2c:"Hecho para negocios donde cada decisión es significativa.",l4:"Nuestras estructuras sirven a empresas cuyas ventas dependen de la confianza, la autoridad, la presentación y las relaciones. Cada mercado recibe su propia arquitectura.",m1:"Bienes raíces de lujo y comerciales",m1d:"Propiedades, desarrollos y portafolios presentados con la autoridad que exigen.",m2:"Construcción y contratistas",m2d:"Obras, servicios residenciales y proyectos donde el presupuesto es solo el comienzo.",m3:"Energía solar",m3d:"Decisiones largas, acompañadas en cada duda hasta la firma.",m4:"Automotriz",m4d:"Consultas recibidas, calificadas y llevadas al showroom.",m5:"Seguros",m5d:"Pólizas de valor significativo, explicadas con claridad y paciencia.",m6:"Salud premium",m6d:"Pacientes recibidos con discreción, en su propio idioma.",m7:"Clínicas estéticas",m7d:"Consultas que comienzan antes de la primera visita.",m8:"Otros negocios high-ticket",m8d:"Si cada cliente representa un valor significativo, hable con Mia.",c5:"Capítulo V · Transformación",h2d:"Lo que construimos",x1:"No es otra contratación.",x2:"No es una agencia.",x3:"No es otra herramienta.",x4:"Es una estructura.",s1:"Evaluar",s1p:"En una conversación privada, estudiamos su empresa y decidimos si una estructura tiene sentido allí.",s2:"Diseñar",s2p:"Cada departamento se diseña en torno a cómo su empresa ya funciona.",s3:"Construir",s3p:"Cada departamento se construye dentro de su empresa, en inglés, español y portugués.",s4:"Conducir",s4p:"Cada día, Miami iX conduce la estructura. Usted aprueba. Usted firma.",cond:"Cada estructura es diseñada y conducida por Miami iX.",fy:"Una estructura tiene sentido en empresas…",fy1:"con una oferta comprobada.",fy2:"donde cada cliente representa un valor significativo.",fy3:"cuyo dueño quiere liderar, no cargar con todo.",fn:"No tiene sentido en empresas…",fn1:"que todavía están descubriendo lo que ofrecen.",fn2:"que buscan una solución rápida.",fn3:"que quieren gestionar cada paso por sí mismas.",c6:"Capítulo VI · Conexión",h2e:"Toda estructura comienza con una conversación.",l6:"Cuéntele a Mia sobre su empresa. Ella entenderá lo que necesita y coordinará una evaluación privada con nuestro equipo. En 30 minutos, miramos cómo su empresa recibe y conduce cada oportunidad y le decimos, con honestidad, si una estructura tiene sentido allí.",dk:"El primer departamento de su estructura ya está trabajando. Escriba o hable. Ella responde ahora.",type:"Escribir a Mia",voice:"Hablar con Mia",fq:"Preguntas, respondidas.",q1:"Nadie conoce mi negocio como yo.",a1:"Exacto. Cada estructura se diseña en torno a cómo su empresa ya cierra, y nada se firma sin usted.",q2:"¿Tengo que gestionar algo?",a2:"No. Miami iX conduce la estructura cada día. Usted aprueba y firma.",q3:"¿Funciona de noche y los fines de semana?",a3:"Sí. Los clientes son recibidos de día o de noche, en inglés, español o portugués.",q4:"¿Mia es una persona?",a4:"No. Mia es una IA, la Digital Intelligence Executive de Miami iX, y la primera integrante de la estructura que conocerá.",q5:"¿Cuánto cuesta una estructura así?",a5:"Cada estructura se diseña para una empresa, por eso no hay lista de precios. Lo conversamos en la evaluación privada, cuando sepamos qué necesita su empresa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidad",tm:"Términos",alt1:"Mia, Digital Intelligence Executive de Miami iX, con blazer negro sobre fondo oscuro.",alt2:"Mia en un escritorio, presentando una carpeta de contrato.",mt:"Un negocio con herramientas digitales",ma:"Un negocio con arquitectura digital",dl:"Demostración conceptual · Clienta ficticia · No es un sistema real",dh:"Toque o deslice para pasar de una etapa a otra.",mn:"Menú",mx:"Cerrar",n7:"Contacto",fp:"La arquitectura es la profesión.",snd:"Sonido",calm:"Movimiento suave",tkl:"Client Relations · En vivo",alt3:"Mia, Digital Intelligence Executive de Miami iX, mirando a la cámara.",vxp:"Una conversación por voz, en tiempo real. Hable con naturalidad, en inglés, portugués o español. Mia escucha, entiende y responde con su propia voz.",vxa:"¿Prefiere escribir?",vxc:"Abrir el chat",vxt:"Mia · Voz",vxr:"Conversación en tiempo real"}};
 const TT={en:"Miami iX | Digital Structures for High-Ticket Businesses",pt:"Miami iX | Estruturas digitais para negócios high-ticket",es:"Miami iX | Estructuras digitales para negocios high-ticket"};
 const els=[...document.querySelectorAll('[data-i]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 const alts=[...document.querySelectorAll('[data-i-alt]')];alts.forEach(e=>e.dataset.enAlt=e.alt);
@@ -1181,7 +1221,7 @@ function level(t){if(!ctx)return;const n=ctx.currentTime;master.gain.cancelSched
 const S={set(v){if(v&&!ctx&&!init())return;on=!!v;if(ctx&&on&&ctx.state==='suspended')ctx.resume();level(on?2.6:.7);document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',on))},
  scene(n){if(!ctx||n===chord)return;chord=n;const t=ctx.currentTime;oscs.forEach(([o,i])=>o.frequency.setTargetAtTime(CH[n][i],t,1.6))},
  tick(){if(!ctx||!on)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=1318.5;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(master);o.start(t);o.stop(t+.65)},
- duck(d){duck=d?.12:1;level(1.2)},get on(){return on}};
+ duck(d){duck=d?0:1;level(.6)},get on(){return on}};
 window.MIXSound=S;
 document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>S.set(!on)));
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
@@ -1219,29 +1259,163 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build(
 document.addEventListener('visibilitychange',state);document.addEventListener('mix:calm',state);rm.addEventListener&&rm.addEventListener('change',state);
 (window.requestIdleCallback||setTimeout)(()=>{build();state()},{timeout:900});
 })();
-/* The conversation: Mia's panel lives inside the Connect scene; any "Talk to Mia" brings the scene to the visitor */
-(()=>{const talk=document.getElementById('talk'),dock=talk&&talk.querySelector('.tk-dock'),cw=document.getElementById('cw');if(!talk||!cw)return;
-cw.classList.add('dock');dock.append(cw);
-const ph=document.querySelector('.talk-ph'),body=document.body,vst=talk.querySelector('.vst'),vbtn=document.getElementById('voiceGo');
-const TX={en:{ready:'Ready to talk',connecting:'Connecting to Mia…',listening:'Mia is listening',speaking:'Mia is speaking',end:'End conversation',fail:'Voice is not available right now. Write to Mia instead.'},
-pt:{ready:'Pronta para conversar',connecting:'Conectando com a Mia…',listening:'A Mia está ouvindo',speaking:'A Mia está falando',end:'Encerrar conversa',fail:'A voz não está disponível agora. Escreva para a Mia.'},
-es:{ready:'Lista para conversar',connecting:'Conectando con Mia…',listening:'Mia está escuchando',speaking:'Mia está hablando',end:'Terminar conversación',fail:'La voz no está disponible ahora. Escríbale a Mia.'}};
-const t=()=>TX[document.documentElement.lang]||TX.en;let vs='off',started=false;
-function paintV(){const T=t();talk.dataset.v=vs;vst.textContent=vs==='off'?T.ready:T[vs]||T.listening;if(vbtn)vbtn.firstElementChild.textContent=vs==='off'?vbtn.dataset.lbl||vbtn.firstElementChild.textContent:T.end}
-if(vbtn)vbtn.dataset.lbl=vbtn.firstElementChild.textContent;
-document.addEventListener('mix:lang',()=>{if(vbtn){const k=vbtn.firstElementChild;vbtn.dataset.lbl=k.textContent}paintV()});
-document.addEventListener('mia-voice',e=>{const d=e.detail||{};vs=d.state==='live'?(d.speaking?'speaking':'live'):d.state||'off';if(d.note&&d.state==='off'&&!started)vst.textContent=t().fail;else paintV()});
-function begin(focus){if(window.MIXChat&&window.MIXChat.open)window.MIXChat.open({});const i=document.getElementById('cw-i');setTimeout(()=>{if(!i)return;if(focus)i.focus({preventScroll:true});else if(document.activeElement===i)i.blur()},90);started=true}
-function lift(){ph.style.height=talk.offsetHeight+'px';talk.classList.add('lift');body.classList.add('menu-open','talk-on');talk.querySelector('.tk-x').focus({preventScroll:true});begin(true)}
-function drop(){talk.classList.remove('lift');ph.style.height='';body.classList.remove('menu-open');talk.scrollIntoView({block:'center',behavior:'auto'})}
-talk.querySelector('.tk-x').addEventListener('click',drop);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&talk.classList.contains('lift'))drop()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-chat],#cw-l');if(!b||b.closest('#talk'))return;e.preventDefault();e.stopImmediatePropagation();
- const r=talk.getBoundingClientRect();if(r.top>-r.height*.2&&r.bottom<innerHeight+r.height*.2&&!talk.classList.contains('lift'))begin(true);else lift()},true);
-new IntersectionObserver(es=>{const v=es[0].isIntersecting;body.classList.toggle('talk-on',v||talk.classList.contains('lift'));if(v&&!started)begin(false)},{threshold:.3}).observe(talk);
-if(vbtn)vbtn.addEventListener('click',()=>{const V=window.MIXChat&&window.MIXChat.voice;if(V&&V.start){if(V.state==='off'){vs='connecting';paintV();V.start({stage:true})}else V.stop()}else{begin(true);const m=document.getElementById('cw-mic');if(m)m.click()}});
-if(vbtn)['pointerenter','touchstart','focus'].forEach(ev=>vbtn.addEventListener(ev,()=>{const V=window.MIXChat&&window.MIXChat.voice;if(V&&V.warm)V.warm()},{once:true,passive:true}));
-paintV();})();
+/* Mia, live by voice. The scene drives the production voice engine (mia-voice.js, window.MIXChat.voice,
+   'mia-voice' events). No engine of its own. The floating chat stays text-only. */
+(()=>{const root=document.getElementById('talk');if(!root)return;
+const $=q=>root.querySelector(q),cv=$('.vx-sph'),stage=$('.vx-stage'),mic=$('.vx-mic'),end=$('.vx-end'),say=$('.vx-say'),sayT=say.firstElementChild,hint=$('.vx-hint'),tm=$('.vx-tm'),msg=$('.vx-msg'),book=$('.vx-book'),stB=$('.vx-st b'),lvR=$('.vx-mic .lv'),html=document.documentElement;
+const TX={
+en:{off:'Ready',connecting:'Connecting',listening:'Listening',thinking:'Thinking',speaking:'Speaking',na:'Unavailable',
+ h_off:'Tap the microphone to begin',h_connecting:'Allow the microphone if your browser asks',h_listening:'Speak naturally',h_thinking:'',h_speaking:'',
+ start:'Start a voice conversation with Mia',stop:'End the conversation',end:'End',
+ notice:'You are speaking with Mia, the AI of Miami iX. Voice conversations are transcribed so our team can follow up.',
+ denied:'Microphone access is blocked. Allow it in your browser settings and try again, or write to Mia in the chat.',
+ fail:'Voice is not available right now. You can write to Mia in the chat.',
+ unsupported:'This browser does not support live voice. You can write to Mia in the chat.',
+ ended:'Conversation ended. Thank you for speaking with Mia.',
+ preview:'Preview. The live voice conversation with Mia runs on the production site.',
+ book:'Choose a time with our team'},
+pt:{off:'Pronta',connecting:'Conectando',listening:'Ouvindo',thinking:'Pensando',speaking:'Falando',na:'Indisponível',
+ h_off:'Toque no microfone para começar',h_connecting:'Permita o microfone se o navegador pedir',h_listening:'Fale naturalmente',h_thinking:'',h_speaking:'',
+ start:'Começar uma conversa por voz com a Mia',stop:'Encerrar a conversa',end:'Encerrar',
+ notice:'Você está falando com a Mia, a IA da Miami iX. As conversas por voz são transcritas para o nosso time dar retorno.',
+ denied:'O acesso ao microfone está bloqueado. Permita nas configurações do navegador e tente de novo, ou escreva para a Mia no chat.',
+ fail:'A voz não está disponível agora. Você pode escrever para a Mia no chat.',
+ unsupported:'Este navegador não suporta voz ao vivo. Você pode escrever para a Mia no chat.',
+ ended:'Conversa encerrada. Obrigado por falar com a Mia.',
+ preview:'Prévia. A conversa por voz ao vivo com a Mia funciona no site de produção.',
+ book:'Escolha um horário com o nosso time'},
+es:{off:'Lista',connecting:'Conectando',listening:'Escuchando',thinking:'Pensando',speaking:'Hablando',na:'No disponible',
+ h_off:'Toque el micrófono para comenzar',h_connecting:'Permita el micrófono si el navegador lo pide',h_listening:'Hable con naturalidad',h_thinking:'',h_speaking:'',
+ start:'Comenzar una conversación por voz con Mia',stop:'Terminar la conversación',end:'Terminar',
+ notice:'Está hablando con Mia, la IA de Miami iX. Las conversaciones de voz se transcriben para que nuestro equipo le dé seguimiento.',
+ denied:'El acceso al micrófono está bloqueado. Permítalo en la configuración del navegador e intente de nuevo, o escríbale a Mia en el chat.',
+ fail:'La voz no está disponible ahora. Puede escribirle a Mia en el chat.',
+ unsupported:'Este navegador no admite voz en vivo. Puede escribirle a Mia en el chat.',
+ ended:'Conversación terminada. Gracias por hablar con Mia.',
+ preview:'Vista previa. La conversación por voz en vivo con Mia funciona en el sitio de producción.',
+ book:'Elija un horario con nuestro equipo'}};
+const t=()=>TX[html.lang]||TX.en,V=()=>window.MIXChat&&window.MIXChat.voice;
+let ui='off',raw={state:'off',speaking:false},mine=false,wasLive=false,clickAt=0,msgKey='',startedAt=0,maxS=300,avail=true,clockT=0;
+const lv={out:0,inp:0,heard:0,lastIn:0};
+/* the visible state: Ready, Connecting, Listening, Thinking, Speaking */
+function derive(){const now=performance.now();let s='off';
+ if(raw.state==='connecting')s='connecting';
+ else if(raw.state==='live'){if(raw.speaking){s='speaking';lv.heard=0}
+  else if(lv.heard>320&&now-lv.lastIn>650&&now-lv.lastIn<7000)s='thinking';else s='listening'}
+ if(s!==ui){ui=s;root.dataset.s=s;paint()}}
+function paint(){const T=t(),label=avail?T[ui]:T.na;
+ stB.textContent=label;
+ if(sayT.textContent!==label){say.classList.add('sw');clearTimeout(say._t);say._t=setTimeout(()=>{sayT.textContent=label;say.classList.remove('sw')},170)}
+ hint.textContent=avail?(T['h_'+ui]||''):'';
+ mic.setAttribute('aria-label',ui==='off'?T.start:T.stop);mic.title=mic.getAttribute('aria-label');
+ end.hidden=ui==='off';end.lastElementChild.textContent=T.end;
+ msg.textContent=msgKey?T[msgKey]:'';book.textContent=T.book;clock()}
+function clock(){if(raw.state!=='live'||!startedAt){tm.textContent='';return}
+ const f=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');tm.textContent=f((Date.now()-startedAt)/1000)+' / '+f(maxS)}
+document.addEventListener('mia-voice',e=>{const d=e.detail||{};
+ if(d.surface!=='stage'&&!mine)return;
+ raw={state:d.state||'off',speaking:!!d.speaking};startedAt=d.startedAt||0;maxS=d.maxS||300;
+ if(d.booking){book.href=d.booking;book.hidden=false}
+ if(d.state==='live'){if(!wasLive){wasLive=true;msgKey='notice';clearInterval(clockT);clockT=setInterval(clock,500)}}
+ else if(d.state==='off'){clearInterval(clockT);
+  if(wasLive){wasLive=false;mine=false;msgKey='ended'}
+  else if(d.note&&mine&&Date.now()-clickAt<30000){const n=String(d.note);msgKey=/micr/i.test(n)?'denied':/support|suporta|admite/i.test(n)?'unsupported':'fail'}}
+ derive();paint()});
+function toggle(){const v=V();
+ if(!v||!v.start){avail=false;msgKey=/miamiix\.one$|netlify\.app$/.test(location.hostname)?'fail':'preview';S.knock=1;paint();return}
+ avail=true;if(v.state==='off'){mine=true;wasLive=false;clickAt=Date.now();book.hidden=true;msgKey='';raw={state:'connecting',speaking:false};derive();paint();
+  {const r=stage.getBoundingClientRect(),c=$('.vx-ctl').getBoundingClientRect();if(c.top<0||c.bottom>innerHeight)scrollTo({top:scrollY+r.top-Math.max(0,(innerHeight-r.height)/2),behavior:rm.matches?'auto':'smooth'})}
+  v.start({stage:true})}
+ else v.stop()}
+mic.addEventListener('click',toggle);
+end.addEventListener('click',()=>{const v=V();if(v&&v.stop)v.stop()});
+['pointerenter','touchstart','focus'].forEach(ev=>mic.addEventListener(ev,()=>{const v=V();if(v&&v.warm)v.warm()},{once:true,passive:true}));
+document.querySelectorAll('[data-voice]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();stage.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>mic.focus({preventScroll:true}),700)}));
+document.addEventListener('mix:lang',paint);
+addEventListener('DOMContentLoaded',()=>{if(!V()){avail=false;msgKey=/miamiix\.one$|netlify\.app$/.test(location.hostname)?'fail':'preview'}paint()});
+paint();
+
+/* ---------- the sphere: Mia's presence, a living network that answers to her voice and to the visitor's ---------- */
+const cx2=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer: fine)');
+const S={amp:.03,spin:.0012,bright:.5,scatter:0,out:0,inp:0,think:0,knock:0,np:4,speed:.6,ang:0,tx:0,ty:0,px:0,py:0};
+const TG={off:{amp:.028,spin:.0011,bright:.5,think:0,np:4,speed:.55},connecting:{amp:.05,spin:.0055,bright:.6,think:0,np:9,speed:1.5},
+ listening:{amp:.03,spin:.0016,bright:.6,think:0,np:6,speed:.8},thinking:{amp:.04,spin:.0032,bright:.54,think:1,np:18,speed:2.1},
+ speaking:{amp:.032,spin:.0024,bright:.64,think:0,np:10,speed:1.3}};
+let N=0,P=[],E=[],A=[],PU=[],W=0,H=0,dpr=1,vis=false,run=false,raf=0,last=0,T=0,Q=[];
+function build(){const small=Math.min(innerWidth,innerHeight)<700||!fine.matches;N=small?300:470;P=[];E=[];A=[];
+ const ga=Math.PI*(3-Math.sqrt(5));
+ for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=ga*i,u=Math.random()*6.283,v=Math.acos(2*Math.random()-1);
+  P.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,lat:Math.asin(y),lon:th,ph:Math.random()*6.283,hub:i%11===0,sx:Math.sin(v)*Math.cos(u),sy:Math.cos(v),sz:Math.sin(v)*Math.sin(u),sk:.4+Math.random()*.9});A.push([])}
+ for(let i=0;i<N;i++){const d=[];const a=P[i];for(let j=0;j<N;j++)if(j!==i){const b=P[j];d.push([(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2,j])}
+  d.sort((p,q)=>p[0]-q[0]);for(let k=0;k<3;k++){const j=d[k][1];if(i<j&&!A[i].some(e=>E[e][1]===j)){A[i].push(E.length);A[j].push(E.length);E.push([i,j])}}}
+ PU=[];Q=new Array(N)}
+function spawn(){const e=(Math.random()*E.length)|0;return{e,dir:Math.random()<.5?1:-1,u:0,sp:.6+Math.random()*.8}}
+function size(){const r=stage.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+const still=()=>rm.matches||html.classList.contains('calm');
+function levels(){const v=V();let o=0,i=0;
+ if(raw.state==='live'&&v){const l=v.levels&&v.levels();if(l){o=l.out||0;i=l.inp||0}else if(raw.speaking)o=.3+.25*Math.abs(Math.sin(T*7.3)*Math.sin(T*3.1))}
+ return[Math.min(1,o*1.6),Math.min(1,i*1.8)]}
+function draw(dt){
+ const k=1-Math.pow(.92,dt/16.7),k2=1-Math.pow(.8,dt/16.7),tg=TG[ui]||TG.off,mv=!still();
+ if(mv)T+=dt/1000;
+ const[lo,li]=levels();S.out+=(lo-S.out)*k2;S.inp+=(li-S.inp)*k2;
+ // visitor speech drives the Thinking inference
+ const now=performance.now();if(raw.state==='live'&&!raw.speaking){if(li>.12){lv.heard+=dt;lv.lastIn=now}}
+ lvR.style.setProperty('--in',S.inp.toFixed(3));
+ for(const key of['amp','spin','bright','think','speed','np'])S[key]+=(tg[key]-S[key])*k;
+ const scT=ui==='connecting'?.2+.08*Math.sin(T*3.2):0;S.scatter+=(scT-S.scatter)*k*.8;S.knock*=Math.pow(.94,dt/16.7);
+ if(mv)S.ang+=S.spin*(dt/16.7)*(1+S.out*1.5);
+ S.px+=(S.tx-S.px)*k;S.py+=(S.ty-S.py)*k;
+ const land=H<520&&W>H*1.05,tall=W<H*.8,cx=W/2,cy=H*(land?.4:tall?.33:.4),R=Math.min(W*(tall?.34:.36),H*(land?.2:tall?.21:.27))*(1-S.knock*.04);
+ const tilt=-.36+S.py*.18,ca=Math.cos(S.ang+S.px*.3),sa=Math.sin(S.ang+S.px*.3),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const breath=mv?1+.014*Math.sin(T*1.3):1,wv=mv?1:0;
+ for(let i=0;i<N;i++){const p=P[i];
+  // twist while thinking: each latitude turns a little more
+  const tw=S.think*.55*p.y*(mv?Math.sin(T*.9):0),c2=Math.cos(tw),s2=Math.sin(tw);
+  let x=p.x*c2+p.z*s2,z=-p.x*s2+p.z*c2,y=p.y;
+  const x1=x*ca+z*sa,z1=-x*sa+z*ca,y2=y*ct-z1*st,z2=y*st+z1*ct;
+  const n=(Math.sin(p.x*2.1+T*.7+p.ph*.3)*.5+Math.sin(p.y*3.3-T*.9)*.3+Math.sin(p.z*2.7+T*1.1)*.2)*wv;
+  const w=Math.sin(p.lat*5+p.lon*2-T*6)*wv;
+  const front=Math.max(0,z2),rip=S.inp*.13*Math.sin((1-front)*14-T*12)*front*wv;
+  const r=(1+S.amp*n+S.out*.09*w+rip-S.think*.03)*breath;
+  const sc=S.scatter*p.sk;
+  const X=x1*r+p.sx*sc,Y=y2*r+p.sy*sc,Z=z2*r+p.sz*sc,f=3.4/(3.4-Z);
+  Q[i]={x:cx+X*R*f,y:cy+Y*R*f,z:Z}}
+ cx2.setTransform(dpr,0,0,dpr,0,0);cx2.clearRect(0,0,W,H);
+ // Mia's voice: a quiet light from within; the visitor's voice: a ring that answers at the edge
+ if(S.out>.02){const g=cx2.createRadialGradient(cx,cy,0,cx,cy,R*1.4);g.addColorStop(0,'rgba(242,241,238,'+(.05+.1*S.out).toFixed(3)+')');g.addColorStop(1,'rgba(242,241,238,0)');cx2.fillStyle=g;cx2.fillRect(cx-R*1.5,cy-R*1.5,R*3,R*3)}
+ if(S.inp>.02){cx2.strokeStyle='rgba(242,241,238,'+(.04+S.inp*.32).toFixed(3)+')';cx2.lineWidth=1;cx2.beginPath();cx2.arc(cx,cy,R*(1.2+S.inp*.12),0,6.2832);cx2.stroke()}
+ if(S.knock>.02){cx2.strokeStyle='rgba(242,241,238,'+(S.knock*.35).toFixed(3)+')';cx2.beginPath();cx2.arc(cx,cy,R*(1.05+(1-S.knock)*.5),0,6.2832);cx2.stroke()}
+ const b=S.bright+S.out*.3,link=Math.max(0,1-S.scatter*2.6);
+ // edges in four depth bands, one stroke each
+ cx2.lineWidth=.6;
+ for(let band=0;band<4;band++){cx2.beginPath();const lo2=-1+band*.5,hi=lo2+.5;
+  for(let e=0;e<E.length;e++){const a=Q[E[e][0]],c=Q[E[e][1]],d=(a.z+c.z)/2;if(d<lo2||d>=hi&&band<3)continue;cx2.moveTo(a.x,a.y);cx2.lineTo(c.x,c.y)}
+  cx2.strokeStyle='rgba(242,241,238,'+((.035+band*.05)*b*link*1.6).toFixed(3)+')';cx2.stroke()}
+ // points in three depth bands
+ for(let band=0;band<3;band++){cx2.beginPath();const lo2=-1.5+band*.9,hi=lo2+.9;
+  for(let i=0;i<N;i++){const q=Q[i];if(q.z<lo2||q.z>=hi&&band<2)continue;const s=(P[i].hub?1.9:1.05)*(.75+band*.3)*(1+S.out*.5);cx2.moveTo(q.x+s,q.y);cx2.arc(q.x,q.y,s,0,6.2832)}
+  cx2.fillStyle='rgba(242,241,238,'+Math.min(1,(.16+band*.3)*b*1.4).toFixed(3)+')';cx2.fill()}
+ // signals: information moving through the network, faster while Mia thinks
+ if(mv){const want=Math.round(S.np);while(PU.length<want)PU.push(spawn());if(PU.length>want+2)PU.length=want;
+  cx2.lineWidth=1.2;cx2.lineCap='round';
+  for(const u of PU){u.u+=u.sp*S.speed*dt/1000;if(u.u>=1){const ed=E[u.e],endN=u.dir>0?ed[1]:ed[0],nx=A[endN];const ne=nx[(Math.random()*nx.length)|0];u.e=ne;u.dir=E[ne][0]===endN?1:-1;u.u=0}
+   const ed=E[u.e],a=Q[u.dir>0?ed[0]:ed[1]],c=Q[u.dir>0?ed[1]:ed[0]],u0=Math.max(0,u.u-.35),d=((a.z+c.z)/2+1)/2;
+   cx2.strokeStyle='rgba(242,241,238,'+((.25+.6*d)*link).toFixed(3)+')';cx2.beginPath();cx2.moveTo(a.x+(c.x-a.x)*u0,a.y+(c.y-a.y)*u0);cx2.lineTo(a.x+(c.x-a.x)*u.u,a.y+(c.y-a.y)*u.u);cx2.stroke()}}
+ derive()}
+function loop(t){raf=0;const dt=Math.min(50,t-(last||t));last=t;draw(dt||16);if(run)raf=requestAnimationFrame(loop)}
+function state(){const ok=vis&&!document.hidden&&W>0&&(!still()||raw.state!=='off'||S.knock>.02);
+ if(ok&&!run){run=true;last=0;raf=requestAnimationFrame(loop)}else if(!ok&&run){run=false;if(raf)cancelAnimationFrame(raf),raf=0}
+ if(!run&&vis&&W>0)draw(16)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;state()},{rootMargin:'120px'}).observe(stage);
+new ResizeObserver(()=>{size();if(!run&&vis)draw(16)}).observe(stage);
+if(fine.matches)stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();S.tx=(e.clientX-r.left)/r.width*2-1;S.ty=(e.clientY-r.top)/r.height*2-1});
+stage.addEventListener('pointerleave',()=>{S.tx=0;S.ty=0});
+document.addEventListener('visibilitychange',state);document.addEventListener('mix:calm',state);rm.addEventListener&&rm.addEventListener('change',state);
+document.addEventListener('mia-voice',()=>setTimeout(state,0));mic.addEventListener('click',()=>setTimeout(state,0));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const n=N;build();if(N!==n)PU=[];size();state()},200)});
+build();size();state();
+})();
 </script>
 
 </body>
