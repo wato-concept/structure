@@ -1352,7 +1352,7 @@ function build(){const small=Math.min(innerWidth,innerHeight)<700||!fine.matches
   d.sort((p,q)=>p[0]-q[0]);for(let k=0;k<3;k++){const j=d[k][1];if(i<j&&!A[i].some(e=>E[e][1]===j)){A[i].push(E.length);A[j].push(E.length);E.push([i,j])}}}
  PU=[];Q=new Array(N)}
 function spawn(){const e=(Math.random()*E.length)|0;return{e,dir:Math.random()<.5?1:-1,u:0,sp:.6+Math.random()*.8}}
-function size(){const r=stage.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+function size(){const r=stage.getBoundingClientRect();dpr=Math.min(fine.matches?2:1.5,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 const still=()=>rm.matches||html.classList.contains('calm');
 function levels(){const v=V();let o=0,i=0;
  if(raw.state==='live'&&v){const l=v.levels&&v.levels();if(l){o=l.out||0;i=l.inp||0}else if(raw.speaking)o=.3+.25*Math.abs(Math.sin(T*7.3)*Math.sin(T*3.1))}
