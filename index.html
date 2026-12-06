@@ -29,10 +29,13 @@
 <link rel="preload" as="image" href="img/c/06-fundo-escuro-720.jpg" media="(max-width: 699px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b0b0a;--graphite:#161615;--paper:#f2f1ee;--concrete:#8c8a85;--stone:#5d5b57;--line:rgba(242,241,238,.16);--line-d:rgba(11,11,10,.14);
---serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+/* one type system: Source Serif 4 (display and titles, 400/500, optical sizes) + Hanken Grotesk (text, labels and controls, 400/500/600). Ten sizes. No mono, no thin weights, no letterspaced micro-type */
+--d0:clamp(60px,6.6vw,108px);--d1:clamp(44px,5.4vw,88px);--d2:clamp(36px,4.2vw,68px);--t1:clamp(28px,2.8vw,46px);--t2:clamp(22px,1.8vw,30px);--t3:clamp(19px,1.45vw,22px);--lede:clamp(17px,1.3vw,20px);--body:17px;--small:15px;--label:13px;
+--soft:#c9c7c2;--mute:#a3a19c;
 --sa:max(env(safe-area-inset-left),env(safe-area-inset-right));--gut:max(clamp(20px,5vw,72px),calc(var(--sa) + 14px));--ease:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -42,29 +45,30 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--paper);outline-offset:4px}
 .paper :focus-visible{outline-color:var(--ink)}
-.skip{position:absolute;left:var(--gut);top:-60px;z-index:500;background:var(--paper);color:var(--ink);padding:10px 16px;font-family:var(--mono);font-size:12px}
+.skip{position:absolute;left:var(--gut);top:-60px;z-index:500;background:var(--paper);color:var(--ink);padding:10px 16px;font-size:14px;font-weight:500}
 .skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
-.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.012em}
-em{font-style:italic;font-weight:300}
+/* labels: the former mono micro-type, now the sans at 13px/500, sentence case, readable contrast */
+.mono{font-family:var(--sans);font-size:var(--label);font-weight:500;letter-spacing:.01em;line-height:1.35}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1,h2,h3,.serif{font-optical-sizing:auto;font-kerning:normal}
 
 /* header */
 #hdr{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:calc(22px + env(safe-area-inset-top)) var(--gut) 22px;transition:background .5s var(--ease),padding .5s var(--ease),color .4s}
 #hdr.s{background:rgba(11,11,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:14px;border-bottom:1px solid var(--line)}
 #hdr .logo svg{height:26px;width:auto;color:var(--paper);display:block}
 #hdr nav{display:flex;align-items:center;gap:30px}
-#hdr nav a{font-size:14px;color:var(--concrete);transition:color .25s}
+#hdr nav a{font-size:15px;color:var(--mute);transition:color .25s;padding:10px 0}
 #hdr nav a:hover,#hdr nav a.on{color:var(--paper)}
 .hr{display:flex;align-items:center;gap:18px}
 .lng{display:flex;gap:2px}
-.lng button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:8px 7px;color:var(--concrete)}
+.lng button{font-size:13px;font-weight:500;letter-spacing:.02em;padding:8px 7px;color:var(--mute)}
 .lng button.on{color:var(--paper);text-decoration:underline;text-underline-offset:5px}
-.cta{display:inline-flex;align-items:center;gap:14px;padding:15px 24px;border:1px solid var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;border:1px solid var(--paper);font-size:15px;font-weight:500;letter-spacing:.005em;transition:background .3s,color .3s;white-space:nowrap}
 .cta:hover{background:var(--paper);color:var(--ink)}
 .cta.f{background:var(--paper);color:var(--ink)}
 .cta.f:hover{background:transparent;color:var(--paper)}
-.cta.sm{padding:11px 16px;font-size:11px}
+.cta.sm{min-height:42px;padding:0 18px;font-size:14px}
 .paper .cta{border-color:var(--ink)}.paper .cta:hover{background:var(--ink);color:var(--paper)}
 .cta .ar{transition:transform .3s}.cta:hover .ar{transform:translateX(4px)}
 
@@ -74,8 +78,8 @@ em{font-style:italic;font-weight:300}
 .paper .rail{background:var(--line-d)}.paper .rail i{background:var(--ink)}
 
 /* chapter marker */
-.ch{display:flex;align-items:center;gap:14px;color:var(--concrete)}
-.ch b{font-weight:400;color:inherit}
+.ch{display:flex;align-items:center;gap:14px;color:var(--soft)}
+.ch b{font-weight:500;color:inherit}
 .ch:before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
 
 /* ===== I · PRESENCE ===== */
@@ -108,16 +112,16 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 .band .in:nth-child(3){animation-delay:.2s}.band .in:nth-child(4){animation-delay:.35s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero-t .ch{margin-bottom:34px}
-.hero-t h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.6vw,92px);line-height:1.02;letter-spacing:-.022em}
-.hero-t h1 .brand{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--concrete);margin-bottom:22px;line-height:1}
-.hero-t .lede{margin-top:30px;max-width:30ch;font-size:clamp(17px,1.25vw,19px);color:#c9c7c2}
+.hero-t h1{font-family:var(--serif);font-weight:400;font-size:var(--d1);line-height:1.03;letter-spacing:-.02em}
+.hero-t h1 .brand{display:block;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--soft);margin-bottom:20px;line-height:1.2}
+.hero-t .lede{margin-top:30px;max-width:30ch;font-size:var(--lede);color:var(--soft)}
 .hero-t .acts{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.b2 .role{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--concrete)}
-.b2 .closes{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.4vw,92px);line-height:1.02;letter-spacing:-.022em;margin-top:22px;max-width:13ch}
+.b2 .role{font-size:15px;font-weight:500;color:var(--soft)}
+.b2 .closes{font-family:var(--serif);font-weight:400;font-size:var(--d1);line-height:1.03;letter-spacing:-.02em;margin-top:20px;max-width:13ch}
 .b2 .closes svg{display:block;width:72%;height:auto;margin-top:6px;overflow:visible}
 .b2 .closes path{fill:none;stroke:var(--paper);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:calc(1 - min(1, max(0, (var(--hp,0) - .44) * 3.8)))}
-.b2 p{margin-top:28px;max-width:34ch;color:#c9c7c2}
-.cue{position:absolute;z-index:4;right:var(--gut);bottom:34px;display:flex;align-items:center;gap:12px;color:var(--concrete);opacity:calc(1 - var(--hp,0) * 4)}
+.b2 p{margin-top:28px;max-width:36ch;color:var(--soft);font-size:var(--lede)}
+.cue{position:absolute;z-index:4;right:calc(var(--gut) + 76px);bottom:34px;display:flex;align-items:center;gap:12px;color:var(--concrete);opacity:calc(1 - var(--hp,0) * 4)}
 .cue i{width:1px;height:46px;background:linear-gradient(var(--paper),transparent);animation:cue 2.6s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -127,23 +131,23 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 #architecture .stage{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw;padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .principles .ch{color:var(--stone);margin-bottom:44px}
 /* editorial grid: numbers under the label's rule, every line of every phrase on the label's text axis (28px rule + 14px gap) */
-.principles{--fs:clamp(30px,4.3vw,72px);--ax:42px}
+.principles{--fs:var(--d2);--ax:42px;--capT:.212;--numT:1.8px}
 .principles ol{list-style:none;display:grid;row-gap:calc(var(--fs) * .36)}
-.principles li{display:grid;grid-template-columns:var(--ax) minmax(0,1fr);align-items:start;font-family:var(--serif);font-weight:300;font-size:var(--fs);line-height:1.08;letter-spacing:-.02em;color:rgba(11,11,10,.16);transition:color .7s var(--ease)}
+.principles li{display:grid;grid-template-columns:var(--ax) minmax(0,1fr);align-items:start;font-family:var(--serif);font-weight:400;font-size:var(--fs);line-height:1.08;letter-spacing:-.018em;color:rgba(11,11,10,.16);transition:color .7s var(--ease)}
 /* each principle ends on its keyword: profession. / tool. / product. on the second line, in every language */
 .principles .kw{display:block}
 .principles li.on{color:var(--ink)}
 .principles li.done{color:rgba(11,11,10,.42)}
-/* the numeral's top meets the cap height of the first line (Newsreader cap top .056em below the line box; JetBrains Mono digit top 1.4px inside an 11px line) */
-.principles li>span:first-child{font-family:var(--mono);font-size:11px;line-height:1;letter-spacing:.14em;padding-top:calc(var(--fs) * .056 - 1.4px);color:var(--stone)}
-.principles .post{margin-top:calc(var(--fs) * .78);margin-left:var(--ax);max-width:44ch;font-size:clamp(17px,1.25vw,19px);color:#3c3b38;opacity:calc((var(--ap,0) - .64) * 6);transform:translateY(calc(max(0, .8 - var(--ap,0)) * 40px))}
+/* the numeral's top meets the cap height of the first line (Source Serif 4 cap top .212em below a 1.08 line box; Hanken Grotesk 600 digit top 1.8px inside a 13px line). Recompute if the fonts change */
+.principles li>span:first-child{font-family:var(--sans);font-size:var(--label);font-weight:600;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;padding-top:calc(var(--fs) * var(--capT) - var(--numT));color:var(--stone)}
+.principles .post{margin-top:calc(var(--fs) * .78);margin-left:var(--ax);max-width:44ch;font-size:var(--lede);color:#3c3b38;opacity:calc((var(--ap,0) - .64) * 6);transform:translateY(calc(max(0, .8 - var(--ap,0)) * 40px))}
 .principles .post b{font-weight:500;color:var(--ink)}
 .bld{position:relative;height:min(78vh,720px);display:flex;align-items:center;justify-content:center}
 .bld svg{height:100%;width:auto;overflow:visible}
 .bld .d{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
 .bld .d.dim{stroke:rgba(11,11,10,.22)}
-.bld text{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;fill:var(--stone);text-transform:uppercase}
-.bld text.n{font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;fill:var(--ink)}
+.bld text{font-family:var(--sans);font-size:13px;font-weight:500;fill:#4a4844}
+.bld text.n{font-family:var(--serif);font-size:23px;font-weight:500;fill:var(--ink)}
 .bld .fl{opacity:.12;transition:opacity .8s var(--ease)}
 .bld .fl.on{opacity:1}
 
@@ -152,16 +156,16 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 .int-g{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:6vw;align-items:center;padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .int-img{position:relative;height:min(72vh,760px);overflow:hidden;clip-path:inset(var(--ci,14%) var(--ci,14%) var(--ci,14%) var(--ci,14%));transition:clip-path .1s linear}
 .int-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(calc(1.12 - var(--ip,0) * .12))}
-.int-img figcaption{position:absolute;left:18px;bottom:16px;color:#d8d6d1}
+.int-img figcaption{position:absolute;left:18px;bottom:16px;color:#e4e2dd}
 .int-t .ch{margin-bottom:38px}
-.int-t h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.4vw,74px);line-height:1.04;letter-spacing:-.02em;max-width:14ch}
-.int-t .lede{margin-top:30px;max-width:42ch;color:#c9c7c2;font-size:clamp(17px,1.25vw,19px)}
+.int-t h2{font-family:var(--serif);font-weight:400;font-size:var(--d2);line-height:1.05;letter-spacing:-.018em;max-width:14ch}
+.int-t .lede{margin-top:30px;max-width:42ch;color:var(--soft);font-size:var(--lede)}
 .demo{margin:16vh var(--gut) 0 calc(var(--gut) * 1.4);border-top:1px solid var(--line);padding-top:34px}
 .demo-top{display:flex;justify-content:space-between;align-items:center;gap:18px 28px;flex-wrap:wrap}
 .mode{display:inline-flex;border:1px solid var(--line);max-width:100%}
-.mode button{padding:13px 20px;min-height:46px;font-size:14.5px;line-height:1.3;color:var(--concrete);text-align:left;transition:background .5s var(--ease),color .5s var(--ease)}
+.mode button{padding:13px 20px;min-height:46px;font-size:var(--small);font-weight:500;line-height:1.3;color:var(--mute);text-align:left;transition:background .5s var(--ease),color .5s var(--ease)}
 .mode button[aria-checked=true]{background:var(--paper);color:var(--ink)}
-.demo-lbl{color:var(--concrete);font-size:10.5px}
+.demo-lbl{color:var(--mute)}
 .bar{display:none;position:relative;height:1px;margin-top:30px;background:var(--line)}
 .bar i{position:absolute;left:0;top:0;height:1px;width:calc(var(--sv,0) * 100%);background:var(--paper);transition:width .8s var(--ease)}
 [data-mode=tools] .bar i{background:repeating-linear-gradient(90deg,var(--concrete) 0 6px,transparent 6px 14px)}
@@ -175,49 +179,49 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 .stg:before{bottom:18px}
 .stg:after{height:calc(var(--sv,0) * (100% - 36px));background:var(--paper);transition:height .8s var(--ease)}
 [data-mode=tools] .stg:after{background:repeating-linear-gradient(var(--concrete) 0 6px,transparent 6px 14px)}
-.stg button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:8px 0;min-height:36px;color:var(--stone);font-size:14px;line-height:1.25;transition:color .45s var(--ease)}
+.stg button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:8px 0;min-height:36px;color:var(--mute);font-size:14px;line-height:1.25;transition:color .45s var(--ease)}
 .stg button:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:1px solid currentColor;background:var(--ink);position:relative;z-index:1;transition:background .45s,box-shadow .45s}
-.stg button.past{color:#a3a19c}.stg button.past:before{background:currentColor}
+.stg button.past{color:var(--soft)}.stg button.past:before{background:currentColor}
 .stg button.cur{color:var(--paper)}.stg button.cur:before{background:var(--paper);box-shadow:0 0 0 5px rgba(242,241,238,.12)}
 [data-mode=tools] .stg button.past:before{background:var(--ink)}
-.stg .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;width:22px;flex:none}
+.stg .n{font-size:var(--label);font-weight:600;font-variant-numeric:tabular-nums;width:22px;flex:none}
 .scene{position:relative;min-height:470px;touch-action:pan-y}
 .sc-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.sc-k{color:var(--concrete)}
+.sc-k{color:var(--mute);font-variant-numeric:tabular-nums}
 .sc-nav{display:flex;gap:10px}
-.sc-nav button{min-width:48px;height:48px;padding:0 18px;border:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .3s,color .3s,opacity .3s}
+.sc-nav button{min-width:48px;height:48px;padding:0 18px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background .3s,color .3s,opacity .3s}
 .sc-nav .next{border-color:var(--paper)}
 .sc-nav .next:hover{background:var(--paper);color:var(--ink)}
 .sc-nav .prev[disabled]{opacity:.28;cursor:default}
-.sc-h{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 30px}
+.sc-h{font-family:var(--serif);font-weight:400;font-size:var(--t1);line-height:1.08;letter-spacing:-.015em;margin:22px 0 30px}
 .ln{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
-.ln .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--concrete);padding-top:7px}
-.ln p{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.55vw,25px);line-height:1.38;letter-spacing:-.005em}
+.ln .who{font-size:var(--label);font-weight:600;color:var(--mute);padding-top:5px}
+.ln p{font-family:var(--serif);font-weight:400;font-size:var(--t3);line-height:1.42;letter-spacing:-.004em}
 .ln.m .who{color:var(--paper)}
-.ln.n p{font-family:var(--sans);font-size:15.5px;line-height:1.55;color:#a9a7a2;letter-spacing:0}
-[data-mode=tools] .ln p{font-family:var(--mono);font-size:14px;line-height:1.65;color:#a9a7a2;letter-spacing:.01em}
+.ln.n p{font-family:var(--sans);font-size:var(--small);line-height:1.55;color:var(--mute);letter-spacing:0}
+[data-mode=tools] .ln p{font-family:var(--sans);font-size:var(--small);line-height:1.6;color:var(--mute);letter-spacing:0}
 [data-mode=tools] .sc-h{color:#b9b7b2}
 .sc-body.anim>*,.file .new{animation:sceneIn .75s var(--ease) both}
 .sc-body.anim>*:nth-child(2){animation-delay:.14s}.sc-body.anim>*:nth-child(3){animation-delay:.28s}
 @keyframes sceneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hint{display:none;margin-top:22px;color:var(--stone);font-size:10.5px}
+.hint{display:none;margin-top:22px;color:var(--mute)}
 .file{border:1px solid var(--line);padding:24px 24px 16px}
-.fl-t{color:var(--concrete);font-size:10.5px}
+.fl-t{color:var(--mute)}
 .file dl{margin-top:16px}
 .file .row{padding:11px 0;border-top:1px solid var(--line)}
-.file dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.file dt{font-size:12.5px;font-weight:500;color:var(--mute)}
 .file dd{margin-top:3px;font-size:15px;line-height:1.45;color:var(--paper)}
 [data-mode=tools] .file{border-style:dashed}
 [data-mode=tools] .file dd{color:#8c8a85}
-.file .empty{margin-top:14px;color:var(--stone);font-size:14px;line-height:1.5}
+.file .empty{margin-top:14px;color:var(--mute);font-size:14px;line-height:1.5}
 .file .empty:empty{display:none}
 .demo-end{margin-top:42px;padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .demo-end[hidden]{display:none}
-.de-t{font-family:var(--serif);font-weight:300;font-size:clamp(22px,1.9vw,30px);line-height:1.3;max-width:34ch}
+.de-t{font-family:var(--serif);font-weight:400;font-size:var(--t2);line-height:1.3;max-width:34ch}
 .demo-end .acts{display:flex;gap:12px;flex-wrap:wrap}
 
 /* sound and calm controls */
-.snd{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--concrete);transition:color .3s}
+.snd{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:13px;font-weight:500;color:var(--mute);transition:color .3s}
 .snd[aria-pressed=true]{color:var(--paper)}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
 .eq i{width:2px;height:3px;background:currentColor;transition:height .3s}
@@ -225,18 +229,18 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 .eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.45s!important}.eq i:nth-child(4){animation-delay:.1s!important}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .m-opts{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
-.calm-t{color:var(--concrete);min-height:44px}
+.calm-t{color:var(--mute);min-height:44px}
 .calm-t[aria-pressed=true]{color:var(--paper);text-decoration:underline;text-underline-offset:5px}
 html.calm .amb,html.calm .mia picture,html.calm .vx-mic:before{animation:none!important}
 html.calm .sweep{display:none}
 
 /* menu (tablets and phones) */
-.mb{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;min-height:44px;padding:0 4px;color:var(--paper)}
+.mb{display:none;font-size:15px;font-weight:500;min-height:44px;padding:0 4px;color:var(--paper)}
 #menu{position:fixed;inset:0;z-index:300;background:var(--ink);padding:calc(90px + env(safe-area-inset-top)) var(--gut) calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
 #menu.open{opacity:1;visibility:visible;transition:opacity .45s var(--ease)}
 #menu nav{display:flex;flex-direction:column}
-#menu nav a{font-family:var(--serif);font-weight:300;font-size:clamp(34px,8vw,56px);line-height:1.15;letter-spacing:-.02em;padding:6px 0;border-bottom:1px solid var(--line)}
-#menu .x{position:absolute;top:calc(18px + env(safe-area-inset-top));right:var(--gut);min-height:44px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#menu nav a{font-family:var(--serif);font-weight:400;font-size:clamp(32px,7.4vw,52px);line-height:1.15;letter-spacing:-.02em;padding:6px 0;border-bottom:1px solid var(--line)}
+#menu .x{position:absolute;top:calc(18px + env(safe-area-inset-top));right:var(--gut);min-height:44px;font-size:15px;font-weight:500}
 #menu .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .menu-open{overflow:hidden}
 
@@ -248,25 +252,25 @@ html.calm .sweep{display:none}
 .mk-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--graphite) 0,rgba(22,22,21,.55) 45%,rgba(22,22,21,.2) 100%),linear-gradient(0deg,var(--graphite) 0,transparent 22%,transparent 78%,var(--graphite) 100%)}
 #markets>*:not(.mk-bg):not(.rail){position:relative;z-index:1}
 .mk-h{padding:0 var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}
-.mk-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.4vw,74px);line-height:1.04;letter-spacing:-.02em}
-.mk-h p{max-width:42ch;color:#c9c7c2}
+.mk-h h2{font-family:var(--serif);font-weight:400;font-size:var(--d2);line-height:1.05;letter-spacing:-.018em}
+.mk-h p{max-width:42ch;color:var(--soft);font-size:var(--lede)}
 .mk{list-style:none;margin:12vh var(--gut) 0 calc(var(--gut) * 1.4);border-top:1px solid var(--line)}
-.mk a,.mk button{display:grid;grid-template-columns:70px 1fr minmax(0,34ch) 40px;align-items:baseline;gap:24px;width:100%;text-align:left;padding:30px 0;border-bottom:1px solid var(--line);color:var(--stone);transition:color .5s var(--ease),padding .5s var(--ease)}
-.mk .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em}
-.mk .t{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,58px);line-height:1.05;letter-spacing:-.02em}
-.mk .d{font-size:15.5px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
-.mk .ar{font-family:var(--mono);justify-self:end;opacity:0;transform:translateX(-8px);transition:.5s var(--ease)}
+.mk a,.mk button{display:grid;grid-template-columns:70px 1fr minmax(0,34ch) 40px;align-items:baseline;gap:24px;width:100%;text-align:left;padding:30px 0;border-bottom:1px solid var(--line);color:#8f8d88;transition:color .5s var(--ease),padding .5s var(--ease)}
+.mk .n{font-size:var(--label);font-weight:600;font-variant-numeric:tabular-nums}
+.mk .t{font-family:var(--serif);font-weight:400;font-size:var(--t1);line-height:1.08;letter-spacing:-.015em}
+.mk .d{font-size:var(--small);line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
+.mk .ar{justify-self:end;opacity:0;transform:translateX(-8px);transition:.5s var(--ease)}
 .mk li.on a,.mk li.on button,.mk a:hover,.mk button:hover,.mk a:focus-visible,.mk button:focus-visible{color:var(--paper)}
 .mk li.on .d,.mk a:hover .d,.mk button:hover .d{opacity:1;transform:none;color:#c9c7c2}
 .mk li.on .ar,.mk a:hover .ar,.mk button:hover .ar{opacity:1;transform:none}
-.mk-note{margin:26px var(--gut) 0 calc(var(--gut) * 1.4);color:var(--concrete)}
+.mk-note{margin:26px var(--gut) 0 calc(var(--gut) * 1.4);color:var(--mute)}
 
 /* ===== V · TRANSFORMATION (paper) ===== */
 #transformation{position:relative;padding:22vh 0 18vh}
 .tr{padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .tr .ch{color:var(--stone);margin-bottom:44px}
 .nots{list-style:none}
-.nots li{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,78px);line-height:1.1;letter-spacing:-.02em;color:rgba(11,11,10,.35);position:relative;width:max-content;max-width:100%}
+.nots li{font-family:var(--serif);font-weight:400;font-size:var(--d2);line-height:1.12;letter-spacing:-.018em;color:rgba(11,11,10,.42);position:relative;width:max-content;max-width:100%}
 .nots li:after{content:"";position:absolute;left:0;right:0;top:56%;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(var(--s,0));transition:transform 1.1s var(--ease)}
 .nots li.x:after{--s:1}
 .nots li.a{color:var(--ink);margin-top:.35em}
@@ -275,50 +279,50 @@ html.calm .sweep{display:none}
 .steps:before{content:"";position:absolute;left:0;top:0;height:1px;width:calc(var(--sp,0) * 100%);background:var(--ink)}
 .steps:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-d)}
 .steps div{padding:34px 28px 0 0}
-.steps .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--stone)}
-.steps h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.4vw,40px);letter-spacing:-.015em;margin:14px 0 12px}
-.steps p{font-size:15.5px;color:#3c3b38;max-width:30ch}
-.conduct{margin-top:9vh;font-family:var(--serif);font-weight:300;font-size:clamp(22px,1.9vw,30px);line-height:1.3;max-width:34ch}
+.steps .n{font-size:var(--label);font-weight:600;font-variant-numeric:tabular-nums;color:var(--stone)}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:var(--t1);line-height:1.1;letter-spacing:-.015em;margin:14px 0 12px}
+.steps p{font-size:var(--small);line-height:1.55;color:#3c3b38;max-width:30ch}
+.conduct{margin-top:9vh;font-family:var(--serif);font-weight:400;font-size:var(--t2);line-height:1.3;max-width:34ch}
 .fit{margin-top:14vh;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
-.fit h3{margin-bottom:20px;color:var(--stone)}
+.fit h3{margin-bottom:20px;font-family:var(--serif);font-size:var(--t2);font-weight:400;letter-spacing:-.01em;line-height:1.25;color:var(--ink)}
 .fit ul{list-style:none;border-top:1px solid var(--line-d)}
 .fit li{padding:16px 0;border-bottom:1px solid var(--line-d);font-size:17px}
-.fit .no li{color:#6d6b66}
+.fit .no li{color:#5d5b57}
 
 /* ===== VI · CONNECT ===== */
 #connect{position:relative;padding:24vh 0 12vh}
 .cn-h{padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
-.cn-h h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.4vw,96px);line-height:1.02;letter-spacing:-.022em;max-width:15ch}
-.cn-h .lede{margin-top:30px;max-width:52ch;color:#c9c7c2;font-size:clamp(17px,1.25vw,19px)}
+.cn-h h2{font-family:var(--serif);font-weight:400;font-size:var(--d1);line-height:1.03;letter-spacing:-.02em;max-width:15ch}
+.cn-h .lede{margin-top:30px;max-width:52ch;color:var(--soft);font-size:var(--lede)}
 @keyframes live{50%{opacity:.25}}
 /* Mia, live by voice */
 .vox{position:relative;margin:10vh var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.6fr);gap:clamp(28px,4.2vw,76px);align-items:end}
 .vx-id{padding-bottom:clamp(8px,2vh,26px);min-width:0}
-.vx-live{display:flex;align-items:center;gap:10px;color:#d8d6d1;font-size:10.5px}
+.vx-live{display:flex;align-items:center;gap:10px;color:#e4e2dd}
 .vx-live i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:live 2.6s ease-in-out infinite}
-.vx-n{margin-top:22px;font-family:var(--serif);font-weight:300;font-size:clamp(64px,7vw,120px);line-height:.92;letter-spacing:-.03em}
-.vx-role{margin-top:14px;color:#c9c7c2;font-size:11px}
-.vx-p{margin-top:28px;max-width:34ch;color:#c9c7c2;font-size:clamp(16px,1.15vw,18px);line-height:1.6}
-.vx-langs{margin-top:22px;color:var(--concrete);font-size:10.5px}
-.vox .sig{margin-top:8px;color:var(--concrete);font-size:10.5px}
-.vx-alt{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--concrete)}
-.vx-alt button{color:var(--paper);border-bottom:1px solid rgba(242,241,238,.45);padding:8px 0 4px;margin-left:4px;font-size:14px}
+.vx-n{margin-top:22px;font-family:var(--serif);font-weight:400;font-size:var(--d0);line-height:.95;letter-spacing:-.025em}
+.vx-role{margin-top:14px;color:var(--soft);font-size:15px}
+.vx-p{margin-top:28px;max-width:34ch;color:var(--soft);font-size:var(--body);line-height:1.6}
+.vx-langs{margin-top:22px;color:var(--mute)}
+.vox .sig{margin-top:6px;color:var(--mute)}
+.vx-alt{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:var(--small);color:var(--mute)}
+.vx-alt button{color:var(--paper);border-bottom:1px solid rgba(242,241,238,.45);padding:8px 0 4px;margin-left:4px;font-size:var(--small);font-weight:500}
 .vx-alt button:hover{border-bottom-color:var(--paper)}
 .vx-stage{position:relative;min-width:0;height:min(86vh,820px);min-height:600px;border:1px solid var(--line);background:radial-gradient(ellipse 72% 58% at 50% 40%,#161615 0,var(--ink) 72%);overflow:hidden;isolation:isolate}
 .vx-sph{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vx-stage .cm{position:absolute;z-index:2;width:16px;height:16px;border:0 solid rgba(242,241,238,.6)}
 .vx-stage .c1{top:10px;left:10px;border-top-width:1px;border-left-width:1px}.vx-stage .c2{top:10px;right:10px;border-top-width:1px;border-right-width:1px}
 .vx-stage .c3{bottom:10px;left:10px;border-bottom-width:1px;border-left-width:1px}.vx-stage .c4{bottom:10px;right:10px;border-bottom-width:1px;border-right-width:1px}
-.vx-top,.vx-bot{position:absolute;z-index:3;left:clamp(22px,2.4vw,36px);right:clamp(22px,2.4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:10.5px;color:var(--concrete)}
+.vx-top,.vx-bot{position:absolute;z-index:3;left:clamp(22px,2.4vw,36px);right:clamp(22px,2.4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--mute)}
 .vx-top{top:clamp(20px,2.4vw,32px)}.vx-bot{bottom:clamp(20px,2.4vw,32px)}
-.vx-st{display:inline-flex;align-items:center;gap:9px;color:#d8d6d1}
+.vx-st{display:inline-flex;align-items:center;gap:9px;color:#e4e2dd}
 .vx-st i{width:6px;height:6px;border-radius:50%;background:var(--concrete);transition:background .5s var(--ease)}
 .vox[data-s=connecting] .vx-st i{background:var(--paper);animation:live 1s ease-in-out infinite}
 .vox[data-s=listening] .vx-st i,.vox[data-s=thinking] .vx-st i,.vox[data-s=speaking] .vx-st i{background:var(--paper)}
 .vx-ctl{position:absolute;z-index:3;left:0;right:0;bottom:clamp(58px,8vh,84px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px}
-.vx-say{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(30px,2.7vw,42px);line-height:1.05;letter-spacing:-.012em;min-height:1.1em;transition:opacity .32s var(--ease),transform .32s var(--ease)}
+.vx-say{font-family:var(--serif);font-weight:400;font-size:var(--t1);line-height:1.08;letter-spacing:-.012em;min-height:1.1em;transition:opacity .32s var(--ease),transform .32s var(--ease)}
 .vx-say.sw{opacity:0;transform:translateY(7px)}
-.vx-hint{margin-top:10px;min-height:15px;font-size:10.5px;color:var(--concrete);transition:opacity .4s}
+.vx-hint{margin-top:10px;min-height:18px;color:var(--mute);transition:opacity .4s}
 .vx-btns{position:relative;margin-top:24px;display:flex;align-items:center;justify-content:center}
 .vx-mic{position:relative;width:78px;height:78px;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease),transform .3s var(--ease)}
 .vx-mic svg{position:relative;z-index:1;width:26px;height:26px}
@@ -334,31 +338,55 @@ html.calm .sweep{display:none}
 .vox[data-s=listening] .vx-mic .lv,.vox[data-s=thinking] .vx-mic .lv{display:block}
 .vox[data-s=connecting] .vx-mic:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;border-top-color:var(--paper);animation:vxs 1.1s linear infinite}
 @keyframes vxs{to{transform:rotate(1turn)}}
-.vx-end{position:absolute;left:calc(50% + 39px + 18px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(242,241,238,.4);border-radius:22px;font-size:10.5px;color:var(--paper);white-space:nowrap;transition:border-color .3s,opacity .4s var(--ease)}
+.vx-end{position:absolute;left:calc(50% + 39px + 18px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(242,241,238,.4);border-radius:22px;font-size:14px;color:var(--paper);white-space:nowrap;transition:border-color .3s,opacity .4s var(--ease)}
 .vx-end svg{width:11px;height:11px}
 .vx-end:hover{border-color:var(--paper)}
 .vx-end[hidden]{display:none}
-.vx-tm{margin-top:16px;min-height:15px;font-size:10.5px;color:var(--concrete);font-variant-numeric:tabular-nums}
-.vx-msg{margin-top:6px;max-width:46ch;min-height:20px;font-size:13.5px;line-height:1.5;color:#c9c7c2}
-.vx-book{margin-top:12px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--paper);color:var(--ink);font-size:11px}
+.vx-tm{margin-top:16px;min-height:18px;color:var(--mute);font-variant-numeric:tabular-nums}
+.vx-msg{margin-top:6px;max-width:46ch;min-height:20px;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.vx-book{margin-top:12px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--paper);color:var(--ink);font-size:14px}
 .vx-book[hidden]{display:none}
 #cw-mic{display:none!important}
-.faq{margin:16vh var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:1fr 1.6fr;gap:6vw}
-.faq h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.6vw,42px);letter-spacing:-.015em;line-height:1.1}
-.faq details{border-top:1px solid var(--line);padding:22px 0}
+/* FAQ: the title holds its column (sticky), one question per row, a drawn plus that turns into a minus, height animated */
+.faq{margin:18vh var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6vw;align-items:start}
+.fq-h{position:sticky;top:120px}
+.faq h3{font-family:var(--serif);font-weight:400;font-size:var(--d2);letter-spacing:-.018em;line-height:1.05;max-width:9ch}
+.fq-more{margin-top:28px;max-width:30ch;color:var(--mute);font-size:var(--small)}
+.fq-more button{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;color:var(--paper);font-weight:500;border-bottom:1px solid rgba(242,241,238,.45);transition:border-color .3s}
+.fq-more button:hover{border-bottom-color:var(--paper)}
+.faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:18px}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 22px;align-items:center;gap:24px;min-height:44px;padding:26px 0;font-family:var(--serif);font-size:var(--t2);font-weight:400;line-height:1.25;letter-spacing:-.008em;color:#e4e2dd;transition:color .3s}
+.faq summary:hover,.faq details[open] summary{color:var(--paper)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-family:var(--mono);color:var(--concrete);transition:transform .3s}
-.faq details[open] summary:after{transform:rotate(45deg)}
-.faq details p{margin-top:12px;color:#b6b4af;max-width:60ch}
-footer{position:relative;margin-top:0;padding:56px var(--gut) calc(40px + env(safe-area-inset-bottom)) calc(var(--gut) * 1.4);border-top:1px solid var(--line)}
-.f-g{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
-footer .logo svg{height:34px;width:auto;color:var(--paper)}
-footer .tag{margin-top:16px;font-family:var(--serif);font-size:19px;font-weight:300;color:#c9c7c2}
-footer nav{display:flex;gap:26px;font-size:14px;color:var(--concrete);flex-wrap:wrap}
-footer nav a:hover,footer nav button:hover{color:var(--paper)}
-.f-b{margin-top:40px;padding:22px 84px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--stone)}
+.faq summary:after{content:"";justify-self:end;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/16px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 16px no-repeat;color:var(--mute);transition:background-size .35s var(--ease),color .3s}
+.faq details[open] summary:after{background-size:16px 1.5px,1.5px 0;color:var(--paper)}
+.faq details.closing summary:after{background-size:16px 1.5px,1.5px 16px;color:var(--mute)}
+.faq summary:focus-visible{outline-offset:6px}
+.fq-a{overflow:hidden}
+.faq details p{padding:0 46px 28px 0;color:var(--soft);max-width:60ch;font-size:var(--body);line-height:1.65}
+/* footer: Brand | Explore | Connect | Legal on one grid; Calm motion stands apart as an accessibility switch */
+footer{position:relative;padding:clamp(64px,10vh,110px) var(--gut) calc(36px + env(safe-area-inset-bottom)) calc(var(--gut) * 1.4);border-top:1px solid var(--line)}
+.f-g{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,64px);align-items:start}
+footer .logo{display:inline-block}
+footer .logo svg{height:30px;width:auto;color:var(--paper);display:block}
+footer .tag{margin-top:22px;max-width:22ch;font-family:var(--serif);font-size:var(--t3);font-weight:400;line-height:1.25;letter-spacing:-.01em;color:var(--paper)}
+.f-sig{margin-top:22px;list-style:none;color:var(--mute);font-size:var(--small);line-height:1.6}
+.f-sig .kw{display:inline}
+.f-col h2{font-size:var(--label);font-weight:600;letter-spacing:.01em;color:var(--mute);margin-bottom:18px;line-height:1.35}
+.f-col ul{list-style:none;display:grid;gap:4px}
+.f-col a,.f-col button{display:inline-flex;align-items:center;min-height:36px;font-size:var(--small);color:#e4e2dd;text-align:left;transition:color .25s}
+.f-col a:hover,.f-col button:hover{color:var(--paper);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.f-b{margin-top:clamp(56px,8vh,88px);padding:24px 96px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.f-calm{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;color:#e4e2dd}
+.f-calm .tg{position:relative;flex:none;width:34px;height:20px;border-radius:10px;border:1px solid rgba(242,241,238,.5);transition:background .3s,border-color .3s}
+.f-calm .tg:after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--paper);transition:transform .3s var(--ease),background .3s}
+.f-calm[aria-pressed=true] .tg{background:var(--paper);border-color:var(--paper)}
+.f-calm[aria-pressed=true] .tg:after{transform:translateX(14px);background:var(--ink)}
+.f-calm .st{color:var(--mute)}
+.f-calm[aria-pressed=true]{text-decoration:none}
+@media (max-width:1080px){.f-g{grid-template-columns:repeat(3,minmax(0,1fr))}.f-brand{grid-column:1/-1}.fq-h{position:static}.faq h3{max-width:none}}
+@media (max-width:699px){.f-g{grid-template-columns:1fr 1fr;row-gap:36px}.f-col.lg{grid-column:auto}.f-b{padding-right:0;padding-bottom:64px;flex-direction:column;align-items:flex-start}.faq summary{padding:22px 0}.faq details p{padding-right:0}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease)}
@@ -366,7 +394,13 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
 
 /* widget restyle to the new system (visual only) */
 #cw .cw-nm{font-family:var(--serif)!important;font-size:15.5px!important;font-weight:400!important;letter-spacing:-.005em!important}
-#vch .ct{font-family:var(--serif)!important;font-weight:300!important}
+#vch .ct{font-family:var(--serif)!important;font-weight:400!important}
+/* the widget's own faces (Inter, JetBrains Mono, Michroma) are not loaded here: the chat speaks the page's type system */
+#cw,#cw .cw-st,#cw .cw-m,#cw .cw-o button,#cw form.cw-f input,#cw .cw-vn{font-family:var(--sans)!important}
+#cw .cw-h,#cw form.cw-f button,#cw .cw-p,#cw .cw-v,#vch .ck,#vch .tx b,#vch .du{font-family:var(--sans)!important;font-size:13px!important;font-weight:500!important;letter-spacing:.01em!important;text-transform:none!important}
+#cw form.cw-f button{font-size:14px!important}
+/* the launcher steps aside over the phone hero, the voice stage and the footer, where Mia is already on the page */
+html.cwq #cw-l{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}
 #cw-l{border-color:rgba(242,241,238,.85)!important;box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
 #cw-l .cw-on{border-color:var(--ink)!important;background:var(--paper)!important}
 #cw-l{right:calc(16px + env(safe-area-inset-right))!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
@@ -401,9 +435,9 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
  .mia img{-webkit-mask-image:none;mask-image:none;object-position:56% 14%}
  .mia:after{height:34%}
  .hero-t{margin-top:-64px;padding:0 var(--gut) 72px;z-index:4}
- .hero-t h1{font-size:clamp(40px,11vw,56px)}
+ .hero-t h1{font-size:clamp(38px,10.4vw,52px)}
  .band.b2{margin-top:72px}
- .b2 .closes{font-size:clamp(38px,10.4vw,52px)}
+ .b2 .closes{font-size:clamp(36px,9.8vw,48px)}
 }
 /* phones in motion: a slow push-in on Mia and chapter reveals, touch-led */
 @media (max-width:699px) and (prefers-reduced-motion:no-preference){
@@ -439,12 +473,12 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
  .mia:after{height:42%}
  .frame rect{opacity:.4}
  .hero-t{left:var(--gut);right:var(--gut);width:auto;bottom:clamp(56px,7vh,104px)}
- .hero-t h1{font-size:clamp(50px,7.2vw,82px);max-width:15ch}
+ .hero-t h1{font-size:clamp(48px,6.8vw,76px);max-width:15ch}
  .hero-t .lede{max-width:36ch}
- .b2 .closes{font-size:clamp(46px,6.6vw,76px)}
+ .b2 .closes{font-size:clamp(44px,6.4vw,72px)}
  .b2 p{max-width:44ch}
  #architecture .stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:5vh;padding-top:9vh}
- .principles{--fs:clamp(40px,6vw,62px)}
+ .principles{--fs:clamp(38px,5.6vw,58px)}
  .principles .post{margin-top:28px}
  .bld{height:38vh;justify-content:flex-start} /* the building's wall (x 60 of 420) lands on the text axis */
 }
@@ -493,7 +527,7 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
  .snd-t{display:none}
  .vox{margin-left:0;margin-right:0;gap:36px}
  .vx-id{padding:0 var(--gut)}
- .vx-n{font-size:clamp(64px,19vw,88px)}
+ .vx-n{font-size:clamp(60px,17vw,84px)}
  .vx-stage{border-left:0;border-right:0;height:calc(100svh - 76px);min-height:540px;max-height:760px}
  .vx-ctl{bottom:62px}
  .vx-end{left:auto;right:calc(50% + 39px + 14px)}
@@ -505,12 +539,12 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
  .lng button{padding:8px 5px}
  .demo{margin-top:10vh}
  .mode{display:grid;grid-template-columns:1fr 1fr;width:100%}
- .mode button{padding:12px 14px;font-size:13.5px}
+ .mode button{padding:12px 14px;font-size:14px}
  .stg{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:2px}
- .sc-h{font-size:clamp(30px,8.6vw,40px);margin:18px 0 22px}
+ .sc-h{font-size:clamp(28px,8vw,36px);margin:18px 0 22px}
  .ln{grid-template-columns:1fr;gap:6px;padding:14px 0}
  .ln .who{padding-top:0}
- .ln p{font-size:20px}
+ .ln p{font-size:19px}
  .sc-nav .next .nx{display:none}
  .file{padding:20px 18px 12px}
  .demo-end{flex-direction:column;align-items:flex-start}
@@ -527,13 +561,13 @@ footer nav a:hover,footer nav button:hover{color:var(--paper)}
  .vx-stage{height:100vh;height:100dvh;min-height:0;border-right:0}
  .vx-ctl{bottom:18px}
  .vx-top,.vx-bot,.vx-stage .cm{display:none}
- .vx-say{font-size:26px}
+ .vx-say{font-size:24px}
  .vx-hint{display:none}
  .vx-btns{margin-top:12px}
  .vx-mic{width:62px;height:62px}
  .vx-end{left:calc(50% + 31px + 14px)}
  .vx-tm{margin-top:8px}
- .vx-msg{max-width:34ch;font-size:12.5px}
+ .vx-msg{max-width:34ch;font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.rvp{opacity:1;transform:none}.mia img{opacity:1}html{scroll-behavior:auto}}
 #cw-mic,#voiceGo,.vst{display:none!important}
@@ -643,7 +677,7 @@ n.textContent='Preview · Live conversation with Mia is available on the product
     <g class="fl" data-f="2"><path class="d" d="M60 240 H360"/><text x="78" y="320" class="n" data-i="f3">Intelligence</text><text x="78" y="344" data-i="f3d">how every client is received</text></g>
     <g class="fl" data-f="3"><text x="78" y="200" class="n" data-i="f4">Commercial Process</text><text x="78" y="224" data-i="f4d">how agreements are reached</text></g>
     <path class="d dim" d="M210 120 V60 M150 60 H270" />
-    <text x="364" y="616" style="text-anchor:end">MIAMI iX · SECTION A–A</text>
+    <text x="364" y="616" style="text-anchor:end">Miami iX · Section A–A</text>
    </svg>
   </div>
   <div class="xpanel dk" aria-hidden="true"></div>
@@ -783,13 +817,16 @@ n.textContent='Preview · Live conversation with Mia is available on the product
  </div>
 
  <div class="faq">
-  <h3 class="rv" data-i="fq">Questions, answered.</h3>
+  <div class="fq-h rv">
+   <h3 data-i="fq">Questions, answered.</h3>
+   <p class="fq-more"><span data-i="fqm">Anything else is a conversation.</span><br><button type="button" data-chat><span data-i="fqb">Ask Mia</span> <span aria-hidden="true">→</span></button></p>
+  </div>
   <div class="rv">
-   <details><summary data-i="q1">Nobody knows my business like I do.</summary><p data-i="a1">Exactly. Every structure is designed around how your company already closes, and nothing is signed without you.</p></details>
-   <details><summary data-i="q2">Do I need to manage anything?</summary><p data-i="a2">No. Miami iX conducts the structure every day. You approve and you sign.</p></details>
-   <details><summary data-i="q3">Does it work at night and on weekends?</summary><p data-i="a3">Yes. Clients are received day or night, in English, Spanish or Portuguese.</p></details>
-   <details><summary data-i="q4">Is Mia a person?</summary><p data-i="a4">No. Mia is an AI, the Digital Intelligence Executive of Miami iX, and the first member of the structure you’ll meet.</p></details>
-   <details><summary data-i="q5">What does a structure like this cost?</summary><p data-i="a5">Every structure is designed for one company, so there is no price list. We discuss it in the private evaluation, once we know what your company needs.</p></details>
+   <details><summary data-i="q1">Nobody knows my business like I do.</summary><div class="fq-a"><p data-i="a1">Exactly. Every structure is designed around how your company already closes, and nothing is signed without you.</p></div></details>
+   <details><summary data-i="q2">Do I need to manage anything?</summary><div class="fq-a"><p data-i="a2">No. Miami iX conducts the structure every day. You approve and you sign.</p></div></details>
+   <details><summary data-i="q3">Does it work at night and on weekends?</summary><div class="fq-a"><p data-i="a3">Yes. Clients are received day or night, in English, Spanish or Portuguese.</p></div></details>
+   <details><summary data-i="q4">Is Mia a person?</summary><div class="fq-a"><p data-i="a4">No. Mia is an AI, the Digital Intelligence Executive of Miami iX, and the first member of the structure you’ll meet.</p></div></details>
+   <details><summary data-i="q5">What does a structure like this cost?</summary><div class="fq-a"><p data-i="a5">Every structure is designed for one company, so there is no price list. We discuss it in the private evaluation, once we know what your company needs.</p></div></details>
   </div>
  </div>
 </section>
@@ -797,17 +834,26 @@ n.textContent='Preview · Live conversation with Mia is available on the product
 
 <footer>
  <div class="f-g">
-  <div><a href="#presence" class="logo" aria-label="Miami iX"><svg viewBox="0 0 419 89" aria-hidden="true"><use href="#mark"/></svg></a><p class="tag" data-i="ft">Digital Structures for High-Ticket Businesses.</p></div>
-  <nav aria-label="Footer"><button data-chat data-i="talk">Talk to Mia</button><button class="calm-t" type="button" aria-pressed="false" data-i="calm">Calm motion</button><a href="https://miamiix.one/about/" rel="noopener" data-i="n6">About</a><a href="https://miamiix.one/privacy/" rel="noopener" data-i="pv">Privacy</a><a href="https://miamiix.one/terms/" rel="noopener" data-i="tm">Terms</a></nav>
+  <div class="f-brand">
+   <a href="#presence" class="logo" aria-label="Miami iX"><svg viewBox="0 0 419 89" aria-hidden="true"><use href="#mark"/></svg></a>
+   <p class="tag" data-i="ft">Digital Structures for High-Ticket Businesses.</p>
+   <ul class="f-sig"><li data-i="p1">Architecture is the <span class="kw">profession.</span></li><li data-i="p2">Technology is the <span class="kw">tool.</span></li><li data-i="p3">Transformation is the <span class="kw">product.</span></li></ul>
+  </div>
+  <nav class="f-col" aria-labelledby="fx"><h2 id="fx" data-i="fx">Explore</h2><ul>
+   <li><a href="#architecture" data-i="n2">Architecture</a></li><li><a href="#intelligence" data-i="n3">Intelligence</a></li><li><a href="#markets" data-i="n4">Markets</a></li><li><a href="#transformation" data-i="n5">Transformation</a></li><li><a href="https://miamiix.one/about/" rel="noopener" data-i="n6">About</a></li></ul></nav>
+  <nav class="f-col" aria-labelledby="fc"><h2 id="fc" data-i="fc">Connect</h2><ul>
+   <li><a href="#talk" data-voice data-i="voice">Speak with Mia</a></li><li><button type="button" data-chat data-i="talk">Talk to Mia</button></li><li><button type="button" data-chat data-i="req">Request access</button></li></ul></nav>
+  <nav class="f-col lg" aria-labelledby="fl"><h2 id="fl" data-i="fl">Legal</h2><ul>
+   <li><a href="https://miamiix.one/privacy/" rel="noopener" data-i="pv">Privacy</a></li><li><a href="https://miamiix.one/terms/" rel="noopener" data-i="tm">Terms</a></li></ul></nav>
  </div>
- <div class="f-b mono"><span>© 2026 Miami iX Corp · Miami, Florida, USA</span><span data-i="fp">Architecture is the profession.</span></div>
+ <div class="f-b"><span>© 2026 Miami iX Corp · Miami, Florida, USA</span><button class="calm-t f-calm" type="button" aria-pressed="false"><span class="tg" aria-hidden="true"></span><span data-i="calm">Calm motion</span><span class="st" data-i="calmd">Less movement on the page</span></button></div>
 </footer>
 
 <script>
 /* i18n — EN is the source in the markup */
 (()=>{const T={
-pt:{skip:"Ir para o conteúdo",n2:"Arquitetura",n3:"Inteligência",n4:"Mercados",n5:"Transformação",n6:"Sobre",req:"Solicitar acesso",c1:"Capítulo I · Presença",h1:"Estruturas digitais para negócios high-ticket.",l1:"A arquitetura é a profissão. A tecnologia é a ferramenta. A transformação é o produto.",talk:"Fale com a Mia",closes:"A inteligência dentro da arquitetura.",l2:"A Miami iX projeta a estrutura. A Mia recebe cada cliente dentro dela, em inglês, espanhol ou português, e conduz cada conversa com o cuidado que uma decisão significativa exige.",scroll:"Role",c2:"Capítulo II · Arquitetura",h2a:"Nosso princípio",p1:"A arquitetura é a <span class=\"kw\">profissão.</span>",p2:"A tecnologia é a <span class=\"kw\">ferramenta.</span>",p3:"A transformação é o <span class=\"kw\">produto.</span>",post:"<b>Uma estrutura digital não é um website.</b> É a arquitetura de como uma empresa é encontrada, compreendida, confiável e escolhida.",f1:"Identidade",f1d:"quem você é, visível",f2:"Experiência",f2d:"como você é percebido",f3:"Inteligência",f3d:"como cada cliente é recebido",f4:"Processo comercial",f4d:"como os acordos acontecem",c3:"Capítulo III · Inteligência",h2b:"Acompanhe uma oportunidade dentro de uma estrutura.",l3:"A mesma cliente. A mesma noite. Duas formas de construir uma empresa. Escolha uma e acompanhe a oportunidade da primeira mensagem a um relacionamento duradouro.",ill:"Sequência ilustrativa de uma estrutura. Cada uma é projetada para uma única empresa.",c4:"Capítulo IV · Negócios high-ticket",h2c:"Feito para negócios em que cada decisão é significativa.",l4:"Nossas estruturas atendem empresas cujas vendas dependem de confiança, autoridade, apresentação e relacionamento. Cada mercado recebe a própria arquitetura.",m1:"Imóveis de luxo e comerciais",m1d:"Imóveis, empreendimentos e portfólios apresentados com a autoridade que exigem.",m2:"Construção e prestadores",m2d:"Obras, serviços residenciais e projetos em que o orçamento é só o começo.",m3:"Energia solar",m3d:"Decisões longas, acompanhadas em cada dúvida até a assinatura.",m4:"Automotivo",m4d:"Contatos recebidos, qualificados e levados ao showroom.",m5:"Seguros",m5d:"Apólices de valor significativo, explicadas com clareza e paciência.",m6:"Saúde premium",m6d:"Pacientes recebidos com discrição, no próprio idioma.",m7:"Clínicas de estética",m7d:"Consultas que começam antes da primeira visita.",m8:"Outros negócios high-ticket",m8d:"Se cada cliente representa um valor significativo, fale com a Mia.",c5:"Capítulo V · Transformação",h2d:"O que construímos",x1:"Não é mais uma contratação.",x2:"Não é uma agência.",x3:"Não é mais uma ferramenta.",x4:"É uma estrutura.",s1:"Avaliar",s1p:"Numa conversa privada, estudamos a sua empresa e decidimos se uma estrutura faz sentido ali.",s2:"Projetar",s2p:"Cada departamento é projetado em torno de como a sua empresa já funciona.",s3:"Construir",s3p:"Cada departamento é construído dentro da sua empresa, em inglês, espanhol e português.",s4:"Conduzir",s4p:"Todos os dias, a Miami iX conduz a estrutura. Você aprova. Você assina.",cond:"Cada estrutura é projetada e conduzida pela Miami iX.",fy:"Uma estrutura faz sentido em empresas…",fy1:"com uma oferta comprovada.",fy2:"em que cada cliente representa um valor significativo.",fy3:"cujo dono quer liderar, não carregar tudo.",fn:"Não faz sentido em empresas…",fn1:"que ainda estão descobrindo o que oferecem.",fn2:"que procuram uma solução rápida.",fn3:"que querem gerenciar cada etapa sozinhas.",c6:"Capítulo VI · Conexão",h2e:"Toda estrutura começa com uma conversa.",l6:"Conte à Mia sobre a sua empresa. Ela vai entender o que você precisa e agendar uma avaliação privada com a nossa equipe. Em 30 minutos, olhamos como a sua empresa recebe e conduz cada oportunidade e dizemos, com honestidade, se uma estrutura faz sentido ali.",dk:"O primeiro departamento da sua estrutura já está trabalhando. Escreva ou fale. Ela responde agora.",type:"Escrever para a Mia",voice:"Falar com a Mia",fq:"Perguntas, respondidas.",q1:"Ninguém conhece meu negócio como eu.",a1:"Exatamente. Cada estrutura é projetada em torno de como a sua empresa já fecha, e nada é assinado sem você.",q2:"Vou precisar gerenciar alguma coisa?",a2:"Não. A Miami iX conduz a estrutura todos os dias. Você aprova e assina.",q3:"Funciona à noite e nos fins de semana?",a3:"Sim. Os clientes são recebidos de dia ou de noite, em inglês, espanhol ou português.",q4:"A Mia é uma pessoa?",a4:"Não. A Mia é uma IA, a Digital Intelligence Executive da Miami iX, e a primeira integrante da estrutura que você vai conhecer.",q5:"Quanto custa uma estrutura assim?",a5:"Cada estrutura é projetada para uma empresa, por isso não existe tabela de preços. Conversamos sobre isso na avaliação privada, quando soubermos do que a sua empresa precisa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidade",tm:"Termos",alt1:"Mia, Digital Intelligence Executive da Miami iX, de blazer preto sobre fundo escuro.",alt2:"Mia à mesa, apresentando uma pasta de contrato.",mt:"Um negócio com ferramentas digitais",ma:"Um negócio com arquitetura digital",dl:"Demonstração conceitual · Cliente fictícia · Não é um sistema real",dh:"Toque ou deslize para passar de uma etapa a outra.",mn:"Menu",mx:"Fechar",n7:"Conexão",fp:"A arquitetura é a profissão.",snd:"Som",calm:"Movimento suave",tkl:"Client Relations · Ao vivo",alt3:"Mia, Digital Intelligence Executive da Miami iX, olhando para a câmera.",vxp:"Uma conversa por voz, em tempo real. Fale naturalmente, em inglês, português ou espanhol. A Mia ouve, entende e responde com a própria voz.",vxa:"Prefere escrever?",vxc:"Abrir o chat",vxt:"Mia · Voz",vxr:"Conversa em tempo real"},
-es:{skip:"Ir al contenido",n2:"Arquitectura",n3:"Inteligencia",n4:"Mercados",n5:"Transformación",n6:"Nosotros",req:"Solicitar acceso",c1:"Capítulo I · Presencia",h1:"Estructuras digitales para negocios high-ticket.",l1:"La arquitectura es la profesión. La tecnología es la herramienta. La transformación es el producto.",talk:"Habla con Mia",closes:"La inteligencia dentro de la arquitectura.",l2:"Miami iX diseña la estructura. Mia recibe a cada cliente dentro de ella, en inglés, español o portugués, y conduce cada conversación con el cuidado que merece una decisión significativa.",scroll:"Desliza",c2:"Capítulo II · Arquitectura",h2a:"Nuestro principio",p1:"La arquitectura es la <span class=\"kw\">profesión.</span>",p2:"La tecnología es la <span class=\"kw\">herramienta.</span>",p3:"La transformación es el <span class=\"kw\">producto.</span>",post:"<b>Una estructura digital no es un sitio web.</b> Es la arquitectura de cómo una empresa es encontrada, comprendida, considerada confiable y elegida.",f1:"Identidad",f1d:"quién es usted, visible",f2:"Experiencia",f2d:"cómo es percibido",f3:"Inteligencia",f3d:"cómo se recibe a cada cliente",f4:"Proceso comercial",f4d:"cómo se alcanzan los acuerdos",c3:"Capítulo III · Inteligencia",h2b:"Siga una oportunidad dentro de una estructura.",l3:"La misma clienta. La misma noche. Dos formas de construir una empresa. Elija una y siga la oportunidad desde el primer mensaje hasta una relación duradera.",ill:"Secuencia ilustrativa de una estructura. Cada una se diseña para una sola empresa.",c4:"Capítulo IV · Negocios high-ticket",h2c:"Hecho para negocios donde cada decisión es significativa.",l4:"Nuestras estructuras sirven a empresas cuyas ventas dependen de la confianza, la autoridad, la presentación y las relaciones. Cada mercado recibe su propia arquitectura.",m1:"Bienes raíces de lujo y comerciales",m1d:"Propiedades, desarrollos y portafolios presentados con la autoridad que exigen.",m2:"Construcción y contratistas",m2d:"Obras, servicios residenciales y proyectos donde el presupuesto es solo el comienzo.",m3:"Energía solar",m3d:"Decisiones largas, acompañadas en cada duda hasta la firma.",m4:"Automotriz",m4d:"Consultas recibidas, calificadas y llevadas al showroom.",m5:"Seguros",m5d:"Pólizas de valor significativo, explicadas con claridad y paciencia.",m6:"Salud premium",m6d:"Pacientes recibidos con discreción, en su propio idioma.",m7:"Clínicas estéticas",m7d:"Consultas que comienzan antes de la primera visita.",m8:"Otros negocios high-ticket",m8d:"Si cada cliente representa un valor significativo, hable con Mia.",c5:"Capítulo V · Transformación",h2d:"Lo que construimos",x1:"No es otra contratación.",x2:"No es una agencia.",x3:"No es otra herramienta.",x4:"Es una estructura.",s1:"Evaluar",s1p:"En una conversación privada, estudiamos su empresa y decidimos si una estructura tiene sentido allí.",s2:"Diseñar",s2p:"Cada departamento se diseña en torno a cómo su empresa ya funciona.",s3:"Construir",s3p:"Cada departamento se construye dentro de su empresa, en inglés, español y portugués.",s4:"Conducir",s4p:"Cada día, Miami iX conduce la estructura. Usted aprueba. Usted firma.",cond:"Cada estructura es diseñada y conducida por Miami iX.",fy:"Una estructura tiene sentido en empresas…",fy1:"con una oferta comprobada.",fy2:"donde cada cliente representa un valor significativo.",fy3:"cuyo dueño quiere liderar, no cargar con todo.",fn:"No tiene sentido en empresas…",fn1:"que todavía están descubriendo lo que ofrecen.",fn2:"que buscan una solución rápida.",fn3:"que quieren gestionar cada paso por sí mismas.",c6:"Capítulo VI · Conexión",h2e:"Toda estructura comienza con una conversación.",l6:"Cuéntele a Mia sobre su empresa. Ella entenderá lo que necesita y coordinará una evaluación privada con nuestro equipo. En 30 minutos, miramos cómo su empresa recibe y conduce cada oportunidad y le decimos, con honestidad, si una estructura tiene sentido allí.",dk:"El primer departamento de su estructura ya está trabajando. Escriba o hable. Ella responde ahora.",type:"Escribir a Mia",voice:"Hablar con Mia",fq:"Preguntas, respondidas.",q1:"Nadie conoce mi negocio como yo.",a1:"Exacto. Cada estructura se diseña en torno a cómo su empresa ya cierra, y nada se firma sin usted.",q2:"¿Tengo que gestionar algo?",a2:"No. Miami iX conduce la estructura cada día. Usted aprueba y firma.",q3:"¿Funciona de noche y los fines de semana?",a3:"Sí. Los clientes son recibidos de día o de noche, en inglés, español o portugués.",q4:"¿Mia es una persona?",a4:"No. Mia es una IA, la Digital Intelligence Executive de Miami iX, y la primera integrante de la estructura que conocerá.",q5:"¿Cuánto cuesta una estructura así?",a5:"Cada estructura se diseña para una empresa, por eso no hay lista de precios. Lo conversamos en la evaluación privada, cuando sepamos qué necesita su empresa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidad",tm:"Términos",alt1:"Mia, Digital Intelligence Executive de Miami iX, con blazer negro sobre fondo oscuro.",alt2:"Mia en un escritorio, presentando una carpeta de contrato.",mt:"Un negocio con herramientas digitales",ma:"Un negocio con arquitectura digital",dl:"Demostración conceptual · Clienta ficticia · No es un sistema real",dh:"Toque o deslice para pasar de una etapa a otra.",mn:"Menú",mx:"Cerrar",n7:"Contacto",fp:"La arquitectura es la profesión.",snd:"Sonido",calm:"Movimiento suave",tkl:"Client Relations · En vivo",alt3:"Mia, Digital Intelligence Executive de Miami iX, mirando a la cámara.",vxp:"Una conversación por voz, en tiempo real. Hable con naturalidad, en inglés, portugués o español. Mia escucha, entiende y responde con su propia voz.",vxa:"¿Prefiere escribir?",vxc:"Abrir el chat",vxt:"Mia · Voz",vxr:"Conversación en tiempo real"}};
+pt:{skip:"Ir para o conteúdo",n2:"Arquitetura",n3:"Inteligência",n4:"Mercados",n5:"Transformação",n6:"Sobre",req:"Solicitar acesso",c1:"Capítulo I · Presença",h1:"Estruturas digitais para negócios high-ticket.",l1:"A arquitetura é a profissão. A tecnologia é a ferramenta. A transformação é o produto.",talk:"Fale com a Mia",closes:"A inteligência dentro da arquitetura.",l2:"A Miami iX projeta a estrutura. A Mia recebe cada cliente dentro dela, em inglês, espanhol ou português, e conduz cada conversa com o cuidado que uma decisão significativa exige.",scroll:"Role",c2:"Capítulo II · Arquitetura",h2a:"Nosso princípio",p1:"A arquitetura é a <span class=\"kw\">profissão.</span>",p2:"A tecnologia é a <span class=\"kw\">ferramenta.</span>",p3:"A transformação é o <span class=\"kw\">produto.</span>",post:"<b>Uma estrutura digital não é um website.</b> É a arquitetura de como uma empresa é encontrada, compreendida, confiável e escolhida.",f1:"Identidade",f1d:"quem você é, visível",f2:"Experiência",f2d:"como você é percebido",f3:"Inteligência",f3d:"como cada cliente é recebido",f4:"Processo comercial",f4d:"como os acordos acontecem",c3:"Capítulo III · Inteligência",h2b:"Acompanhe uma oportunidade dentro de uma estrutura.",l3:"A mesma cliente. A mesma noite. Duas formas de construir uma empresa. Escolha uma e acompanhe a oportunidade da primeira mensagem a um relacionamento duradouro.",ill:"Sequência ilustrativa de uma estrutura. Cada uma é projetada para uma única empresa.",c4:"Capítulo IV · Negócios high-ticket",h2c:"Feito para negócios em que cada decisão é significativa.",l4:"Nossas estruturas atendem empresas cujas vendas dependem de confiança, autoridade, apresentação e relacionamento. Cada mercado recebe a própria arquitetura.",m1:"Imóveis de luxo e comerciais",m1d:"Imóveis, empreendimentos e portfólios apresentados com a autoridade que exigem.",m2:"Construção e prestadores",m2d:"Obras, serviços residenciais e projetos em que o orçamento é só o começo.",m3:"Energia solar",m3d:"Decisões longas, acompanhadas em cada dúvida até a assinatura.",m4:"Automotivo",m4d:"Contatos recebidos, qualificados e levados ao showroom.",m5:"Seguros",m5d:"Apólices de valor significativo, explicadas com clareza e paciência.",m6:"Saúde premium",m6d:"Pacientes recebidos com discrição, no próprio idioma.",m7:"Clínicas de estética",m7d:"Consultas que começam antes da primeira visita.",m8:"Outros negócios high-ticket",m8d:"Se cada cliente representa um valor significativo, fale com a Mia.",c5:"Capítulo V · Transformação",h2d:"O que construímos",x1:"Não é mais uma contratação.",x2:"Não é uma agência.",x3:"Não é mais uma ferramenta.",x4:"É uma estrutura.",s1:"Avaliar",s1p:"Numa conversa privada, estudamos a sua empresa e decidimos se uma estrutura faz sentido ali.",s2:"Projetar",s2p:"Cada departamento é projetado em torno de como a sua empresa já funciona.",s3:"Construir",s3p:"Cada departamento é construído dentro da sua empresa, em inglês, espanhol e português.",s4:"Conduzir",s4p:"Todos os dias, a Miami iX conduz a estrutura. Você aprova. Você assina.",cond:"Cada estrutura é projetada e conduzida pela Miami iX.",fy:"Uma estrutura faz sentido em empresas…",fy1:"com uma oferta comprovada.",fy2:"em que cada cliente representa um valor significativo.",fy3:"cujo dono quer liderar, não carregar tudo.",fn:"Não faz sentido em empresas…",fn1:"que ainda estão descobrindo o que oferecem.",fn2:"que procuram uma solução rápida.",fn3:"que querem gerenciar cada etapa sozinhas.",c6:"Capítulo VI · Conexão",h2e:"Toda estrutura começa com uma conversa.",l6:"Conte à Mia sobre a sua empresa. Ela vai entender o que você precisa e agendar uma avaliação privada com a nossa equipe. Em 30 minutos, olhamos como a sua empresa recebe e conduz cada oportunidade e dizemos, com honestidade, se uma estrutura faz sentido ali.",dk:"O primeiro departamento da sua estrutura já está trabalhando. Escreva ou fale. Ela responde agora.",type:"Escrever para a Mia",voice:"Falar com a Mia",fq:"Perguntas, respondidas.",q1:"Ninguém conhece meu negócio como eu.",a1:"Exatamente. Cada estrutura é projetada em torno de como a sua empresa já fecha, e nada é assinado sem você.",q2:"Vou precisar gerenciar alguma coisa?",a2:"Não. A Miami iX conduz a estrutura todos os dias. Você aprova e assina.",q3:"Funciona à noite e nos fins de semana?",a3:"Sim. Os clientes são recebidos de dia ou de noite, em inglês, espanhol ou português.",q4:"A Mia é uma pessoa?",a4:"Não. A Mia é uma IA, a Digital Intelligence Executive da Miami iX, e a primeira integrante da estrutura que você vai conhecer.",q5:"Quanto custa uma estrutura assim?",a5:"Cada estrutura é projetada para uma empresa, por isso não existe tabela de preços. Conversamos sobre isso na avaliação privada, quando soubermos do que a sua empresa precisa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidade",tm:"Termos",alt1:"Mia, Digital Intelligence Executive da Miami iX, de blazer preto sobre fundo escuro.",alt2:"Mia à mesa, apresentando uma pasta de contrato.",mt:"Um negócio com ferramentas digitais",ma:"Um negócio com arquitetura digital",dl:"Demonstração conceitual · Cliente fictícia · Não é um sistema real",dh:"Toque ou deslize para passar de uma etapa a outra.",mn:"Menu",mx:"Fechar",n7:"Conexão",fp:"A arquitetura é a profissão.",snd:"Som",calm:"Movimento suave",calmd:"Menos movimento na página",fqm:"O que não estiver aqui vira conversa.",fqb:"Pergunte à Mia",fx:"Explorar",fc:"Contato",fl:"Legal",tkl:"Client Relations · Ao vivo",alt3:"Mia, Digital Intelligence Executive da Miami iX, olhando para a câmera.",vxp:"Uma conversa por voz, em tempo real. Fale naturalmente, em inglês, português ou espanhol. A Mia ouve, entende e responde com a própria voz.",vxa:"Prefere escrever?",vxc:"Abrir o chat",vxt:"Mia · Voz",vxr:"Conversa em tempo real"},
+es:{skip:"Ir al contenido",n2:"Arquitectura",n3:"Inteligencia",n4:"Mercados",n5:"Transformación",n6:"Nosotros",req:"Solicitar acceso",c1:"Capítulo I · Presencia",h1:"Estructuras digitales para negocios high-ticket.",l1:"La arquitectura es la profesión. La tecnología es la herramienta. La transformación es el producto.",talk:"Habla con Mia",closes:"La inteligencia dentro de la arquitectura.",l2:"Miami iX diseña la estructura. Mia recibe a cada cliente dentro de ella, en inglés, español o portugués, y conduce cada conversación con el cuidado que merece una decisión significativa.",scroll:"Desliza",c2:"Capítulo II · Arquitectura",h2a:"Nuestro principio",p1:"La arquitectura es la <span class=\"kw\">profesión.</span>",p2:"La tecnología es la <span class=\"kw\">herramienta.</span>",p3:"La transformación es el <span class=\"kw\">producto.</span>",post:"<b>Una estructura digital no es un sitio web.</b> Es la arquitectura de cómo una empresa es encontrada, comprendida, considerada confiable y elegida.",f1:"Identidad",f1d:"quién es usted, visible",f2:"Experiencia",f2d:"cómo es percibido",f3:"Inteligencia",f3d:"cómo se recibe a cada cliente",f4:"Proceso comercial",f4d:"cómo se alcanzan los acuerdos",c3:"Capítulo III · Inteligencia",h2b:"Siga una oportunidad dentro de una estructura.",l3:"La misma clienta. La misma noche. Dos formas de construir una empresa. Elija una y siga la oportunidad desde el primer mensaje hasta una relación duradera.",ill:"Secuencia ilustrativa de una estructura. Cada una se diseña para una sola empresa.",c4:"Capítulo IV · Negocios high-ticket",h2c:"Hecho para negocios donde cada decisión es significativa.",l4:"Nuestras estructuras sirven a empresas cuyas ventas dependen de la confianza, la autoridad, la presentación y las relaciones. Cada mercado recibe su propia arquitectura.",m1:"Bienes raíces de lujo y comerciales",m1d:"Propiedades, desarrollos y portafolios presentados con la autoridad que exigen.",m2:"Construcción y contratistas",m2d:"Obras, servicios residenciales y proyectos donde el presupuesto es solo el comienzo.",m3:"Energía solar",m3d:"Decisiones largas, acompañadas en cada duda hasta la firma.",m4:"Automotriz",m4d:"Consultas recibidas, calificadas y llevadas al showroom.",m5:"Seguros",m5d:"Pólizas de valor significativo, explicadas con claridad y paciencia.",m6:"Salud premium",m6d:"Pacientes recibidos con discreción, en su propio idioma.",m7:"Clínicas estéticas",m7d:"Consultas que comienzan antes de la primera visita.",m8:"Otros negocios high-ticket",m8d:"Si cada cliente representa un valor significativo, hable con Mia.",c5:"Capítulo V · Transformación",h2d:"Lo que construimos",x1:"No es otra contratación.",x2:"No es una agencia.",x3:"No es otra herramienta.",x4:"Es una estructura.",s1:"Evaluar",s1p:"En una conversación privada, estudiamos su empresa y decidimos si una estructura tiene sentido allí.",s2:"Diseñar",s2p:"Cada departamento se diseña en torno a cómo su empresa ya funciona.",s3:"Construir",s3p:"Cada departamento se construye dentro de su empresa, en inglés, español y portugués.",s4:"Conducir",s4p:"Cada día, Miami iX conduce la estructura. Usted aprueba. Usted firma.",cond:"Cada estructura es diseñada y conducida por Miami iX.",fy:"Una estructura tiene sentido en empresas…",fy1:"con una oferta comprobada.",fy2:"donde cada cliente representa un valor significativo.",fy3:"cuyo dueño quiere liderar, no cargar con todo.",fn:"No tiene sentido en empresas…",fn1:"que todavía están descubriendo lo que ofrecen.",fn2:"que buscan una solución rápida.",fn3:"que quieren gestionar cada paso por sí mismas.",c6:"Capítulo VI · Conexión",h2e:"Toda estructura comienza con una conversación.",l6:"Cuéntele a Mia sobre su empresa. Ella entenderá lo que necesita y coordinará una evaluación privada con nuestro equipo. En 30 minutos, miramos cómo su empresa recibe y conduce cada oportunidad y le decimos, con honestidad, si una estructura tiene sentido allí.",dk:"El primer departamento de su estructura ya está trabajando. Escriba o hable. Ella responde ahora.",type:"Escribir a Mia",voice:"Hablar con Mia",fq:"Preguntas, respondidas.",q1:"Nadie conoce mi negocio como yo.",a1:"Exacto. Cada estructura se diseña en torno a cómo su empresa ya cierra, y nada se firma sin usted.",q2:"¿Tengo que gestionar algo?",a2:"No. Miami iX conduce la estructura cada día. Usted aprueba y firma.",q3:"¿Funciona de noche y los fines de semana?",a3:"Sí. Los clientes son recibidos de día o de noche, en inglés, español o portugués.",q4:"¿Mia es una persona?",a4:"No. Mia es una IA, la Digital Intelligence Executive de Miami iX, y la primera integrante de la estructura que conocerá.",q5:"¿Cuánto cuesta una estructura así?",a5:"Cada estructura se diseña para una empresa, por eso no hay lista de precios. Lo conversamos en la evaluación privada, cuando sepamos qué necesita su empresa.",ft:"Digital Structures for High-Ticket Businesses.",pv:"Privacidad",tm:"Términos",alt1:"Mia, Digital Intelligence Executive de Miami iX, con blazer negro sobre fondo oscuro.",alt2:"Mia en un escritorio, presentando una carpeta de contrato.",mt:"Un negocio con herramientas digitales",ma:"Un negocio con arquitectura digital",dl:"Demostración conceptual · Clienta ficticia · No es un sistema real",dh:"Toque o deslice para pasar de una etapa a otra.",mn:"Menú",mx:"Cerrar",n7:"Contacto",fp:"La arquitectura es la profesión.",snd:"Sonido",calm:"Movimiento suave",calmd:"Menos movimiento en la página",fqm:"Lo que no esté aquí se convierte en conversación.",fqb:"Pregúntale a Mia",fx:"Explorar",fc:"Contacto",fl:"Legal",tkl:"Client Relations · En vivo",alt3:"Mia, Digital Intelligence Executive de Miami iX, mirando a la cámara.",vxp:"Una conversación por voz, en tiempo real. Hable con naturalidad, en inglés, portugués o español. Mia escucha, entiende y responde con su propia voz.",vxa:"¿Prefiere escribir?",vxc:"Abrir el chat",vxt:"Mia · Voz",vxr:"Conversación en tiempo real"}};
 const TT={en:"Miami iX | Digital Structures for High-Ticket Businesses",pt:"Miami iX | Estruturas digitais para negócios high-ticket",es:"Miami iX | Estructuras digitales para negocios high-ticket"};
 const els=[...document.querySelectorAll('[data-i]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 const alts=[...document.querySelectorAll('[data-i-alt]')];alts.forEach(e=>e.dataset.enAlt=e.alt);
@@ -1234,6 +1280,18 @@ document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>S.se
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
 document.addEventListener('mia-voice',e=>{const st=(e.detail||{}).state;S.duck(st&&st!=='off')});
 })();
+/* FAQ: open and close with a measured height; instant under reduced motion or Calm motion */
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)'),E='cubic-bezier(.22,.61,.36,1)';
+document.querySelectorAll('.faq details').forEach(d=>{const s=d.querySelector('summary'),a=d.querySelector('.fq-a');let an=null;
+s.addEventListener('click',e=>{if(!a||!a.animate||rm.matches||document.documentElement.classList.contains('calm'))return;e.preventDefault();if(an){an.cancel();an=null}
+ if(d.open){const h=a.offsetHeight;d.classList.add('closing');an=a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:300,easing:E});an.onfinish=()=>{d.open=false;d.classList.remove('closing');an=null}}
+ else{d.open=true;const h=a.offsetHeight;an=a.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:420,easing:E});an.onfinish=()=>{an=null}}})})})();
+/* launcher placement: hidden while the phone hero, the voice stage or the footer is on screen */
+(()=>{if(!('IntersectionObserver' in window))return;const ph=matchMedia('(max-width: 699px)'),on=new Map(),r=document.documentElement;
+const T=[[document.querySelector('footer'),0,()=>true],[document.querySelector('.vx-stage'),.35,()=>true],[document.querySelector('.band.b1'),0,()=>ph.matches]].filter(t=>t[0]);
+const upd=()=>r.classList.toggle('cwq',T.some(t=>on.get(t[0])&&t[2]()));
+T.forEach(([el,th])=>new IntersectionObserver(es=>{es.forEach(e=>on.set(el,e.isIntersecting&&e.intersectionRatio>=th));upd()},{threshold:[0,th||0.01,.6]}).observe(el));
+ph.addEventListener&&ph.addEventListener('change',upd)})();
 /* Calm motion: the visitor can lower the intensity at any time */
 (()=>{const r=document.documentElement,bs=[...document.querySelectorAll('.calm-t')];
 const set=v=>{r.classList.toggle('calm',v);bs.forEach(b=>b.setAttribute('aria-pressed',v));try{localStorage.setItem('mix-calm',v?'1':'')}catch(_){};document.dispatchEvent(new CustomEvent('mix:calm'))};
