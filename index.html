@@ -1710,7 +1710,7 @@ build();size();state();
 /* Hero film. Photo stays as poster and fallback; the video takes over only once its first frame is on screen. Muted autoplay, sound only on request, no loop. */
 (()=>{const mia=document.querySelector('.mia'),v=document.getElementById('miaV'),b=document.getElementById('miaHear'),bt=document.getElementById('miaHearT'),vf=mia&&mia.querySelector('.vf'),pres=document.getElementById('presence');
 if(!mia||!v||!b||!vf||!pres||!(window.CSS&&CSS.supports&&CSS.supports('width','1cqw')))return;
-const SRC='film/mia-hero-v1.mp4',root=document.documentElement,rmq=matchMedia('(prefers-reduced-motion: reduce)');
+const SRC='film/mia-hero-v2.mp4',root=document.documentElement,rmq=matchMedia('(prefers-reduced-motion: reduce)');
 const EN={hm1:'Hear Mia',hm2:'Mute',hm3:'Watch again'};
 const lab=k=>{const l=root.lang,T=window.__mixT||{};return l&&l!=='en'&&T[l]&&T[l][k]||EN[k]};
 let st='idle',sound=false,started=false,vis=true,ioPaused=false,loaded=false,raf=0,tries=0;
