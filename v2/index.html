@@ -128,7 +128,7 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 
 /* ===== II · ARCHITECTURE (paper) ===== */
 .paper{--ink:#0b0b0a;--paper:#f2f1ee;background:var(--paper);color:var(--ink)}
-#architecture{position:relative;height:320vh}
+#architecture{position:relative;height:420vh}
 #architecture .stage{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw;padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .principles .ch{color:var(--stone);margin-bottom:44px}
 /* editorial grid: numbers under the label's rule, every line of every phrase on the label's text axis (28px rule + 14px gap) */
@@ -153,7 +153,7 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 .bld .fl.on{opacity:1}
 
 /* ===== III · INTELLIGENCE: interactive demonstration ===== */
-#intelligence{position:relative;padding:12vh 0 18vh}
+#intelligence{position:relative;padding:12vh 0 18vh;margin-top:-100vh;z-index:3;background:var(--ink);box-shadow:0 -24px 60px rgba(11,11,10,.10)}
 .int-g{display:grid;grid-template-columns:minmax(0,.8fr) 1fr;gap:6vw;align-items:center;padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .int-img{position:relative;height:min(72vh,760px);overflow:hidden;clip-path:inset(var(--ci,14%) var(--ci,14%) var(--ci,14%) var(--ci,14%));transition:clip-path .1s linear}
 .int-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(calc(1.12 - var(--ip,0) * .12))}
@@ -410,6 +410,7 @@ html.cwq #cw-l{opacity:0!important;pointer-events:none!important;transform:trans
 /* ===== static path: phones, portrait tablets, reduced motion ===== */
 @media (max-width:699px),(max-height:520px),(prefers-reduced-motion:reduce){
  #presence,#architecture{height:auto}
+ #intelligence{margin-top:0;box-shadow:none}
  .stage{position:relative;height:auto;overflow:visible}
  .mia img{transform:none;filter:none;opacity:1}
  .frame,.xline,.xpanel{display:none}
@@ -891,14 +892,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=$('#presence'),A=$('#architecture'),I=$('#intelligence'),M=$('#markets'),T=$('#transformation');
 const pr=$$('.principles li'),fl=$$('.bld .fl'),mk=$$('.mk li'),nots=$$('.nots li:not(.a)');
 const rails=$$('.rail');const navs=$$('#hdr nav a[href^="#"]');
-const prog=(el,startOff=0)=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(-r.top+startOff)/(h>0?h:1)))};
+const prog=(el,startOff=0,tail=0)=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight-tail;return Math.min(1,Math.max(0,(-r.top+startOff)/(h>0?h:1)))};
 const through=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight-r.top)/(r.height+innerHeight)))};
 const cls=(el,c,on)=>{if(el.classList.contains(c)!==on)el.classList.toggle(c,on)};
 const setv=(el,k,v)=>{v=v.toFixed(4);if(el._v!==k+v){el._v=k+v;el.style.setProperty(k,v)}};
 let cur={},tgt={},raf=0,last=0;
 function measure(){const st=staticQ.matches;
  cls(hdr,'s',scrollY>40);
- tgt.hp=st?0:prog(P);tgt.ap=st?1:prog(A);tgt.mp=through(M);
+ tgt.hp=st?0:prog(P);tgt.ap=st?1:prog(A,0,innerHeight);tgt.mp=through(M);
  tgt.hm=phoneMotion.matches?Math.min(1,Math.max(0,scrollY/innerHeight)):0;
  tgt.ip=through(I);
  tgt.sp=st?1:Math.min(1,Math.max(0,(innerHeight*.8-$('.steps').getBoundingClientRect().top)/(innerHeight*.5)));
