@@ -246,9 +246,9 @@ html.calm .sweep{display:none}
 /* ===== IV · MARKETS ===== */
 #markets{position:relative;background:var(--graphite);padding:20vh 0 18vh;overflow:hidden}
 .mk-bg{position:absolute;top:0;bottom:0;right:0;width:58%;z-index:0;overflow:hidden;pointer-events:none}
-.mk-bg img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:42% 30%;opacity:.3;transform:translate3d(0,calc(var(--mp,0) * -8%),0) scale(1.04);transition:opacity 1.2s var(--ease),filter 1.2s var(--ease);filter:saturate(.8) brightness(.85)}
-#markets.lit .mk-bg img{opacity:.22;filter:saturate(.9) brightness(1)}
-.mk-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--graphite) 0,rgba(22,22,21,.55) 45%,rgba(22,22,21,.2) 100%),linear-gradient(0deg,var(--graphite) 0,transparent 22%,transparent 78%,var(--graphite) 100%)}
+.mk-bg img{position:absolute;left:0;top:7%;width:100%;height:100%;object-fit:cover;object-position:46% 0%;opacity:.62;transform:translate3d(0,calc(var(--mp,0) * -8%),0) scale(1.04);transition:opacity 1.2s var(--ease),filter 1.2s var(--ease);filter:saturate(.9)}
+#markets.lit .mk-bg img{opacity:.5;filter:saturate(.95)}
+.mk-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--graphite) 0,rgba(233,232,228,.55) 40%,rgba(233,232,228,0) 100%),linear-gradient(0deg,var(--graphite) 0,transparent 22%,transparent 78%,var(--graphite) 100%)}
 #markets>*:not(.mk-bg):not(.rail){position:relative;z-index:1}
 .mk-h{padding:0 var(--gut) 0 calc(var(--gut) * 1.4);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}
 .mk-h h2{font-family:var(--serif);font-weight:400;font-size:var(--d2);line-height:1.05;letter-spacing:-.018em}
@@ -533,7 +533,7 @@ html.cwq #cw-l{opacity:0!important;pointer-events:none!important;transform:trans
  .vx-ctl{bottom:62px}
  .vx-end{left:auto;right:calc(50% + 39px + 14px)}
  .mk-bg{width:100%}
- .mk-bg img{opacity:.2;object-position:30% 30%}
+ .mk-bg img{opacity:.3;object-position:46% 0%}
  #hdr .lng{display:none}
  .hr{gap:8px}
  .hr .cta{display:none}
@@ -778,7 +778,7 @@ n.textContent='Preview · Live conversation with Mia is available on the product
 
 <!-- IV · MARKETS -->
 <section id="markets" aria-labelledby="h2c">
- <div class="mk-bg" aria-hidden="true"><picture><source media="(max-width: 699px)" srcset="img/c/05-noite-720.jpg"><img src="img/c/05-noite.jpg" width="1122" height="1402" alt="" loading="lazy" decoding="async"></picture></div>
+ <div class="mk-bg" aria-hidden="true"><picture><source media="(max-width: 699px)" srcset="img/c/06-marina-720.jpg"><img src="img/c/06-marina.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></picture></div>
  <div class="rail" aria-hidden="true"><i></i></div>
  <div class="mk-h">
   <div><p class="ch mono rv" style="margin-bottom:38px"><b data-i="c4">Chapter IV · High-Ticket Businesses</b></p>
