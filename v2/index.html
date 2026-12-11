@@ -601,7 +601,8 @@ html.calm main>section{position:relative!important;top:auto;box-shadow:none}
 @media (max-width:699px){.mia-snd{right:20px;top:92px}}
 /* the film keeps its own scene; every edge dissolves slowly into the page white, no hard frame */
 @media (min-width:700px){
- .mia picture,.mia .pv{inset:0 4% 0 auto!important;height:100%;width:auto!important;aspect-ratio:9/16;
+ .mia{container-type:size}
+ .mia picture,.mia .pv{inset:auto!important;top:calc(50cqh - (100cqh - 120px) / 2 + 30px)!important;left:calc(50cqw - (100cqh - 120px) * 9 / 32)!important;height:calc(100cqh - 120px)!important;width:calc((100cqh - 120px) * 9 / 16)!important;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 10%,#000 30%,#000 74%,rgba(0,0,0,.35) 90%,transparent 100%),linear-gradient(0deg,transparent 0,rgba(0,0,0,.4) 14%,#000 38%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 10%,#000 30%,#000 74%,rgba(0,0,0,.35) 90%,transparent 100%),linear-gradient(0deg,transparent 0,rgba(0,0,0,.4) 14%,#000 38%,#000 88%,transparent 100%);mask-composite:intersect}
  .mia img,.mia .pv video{object-fit:cover!important;object-position:50% 50%!important;-webkit-mask-image:none!important;mask-image:none!important}}
