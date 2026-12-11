@@ -592,13 +592,13 @@ html.calm main>section{position:relative!important;top:auto;box-shadow:none}
 /* hero: the photo comes alive. Same frame, same transforms; the film fades in over it, and back out when it ends */
 .mia .pv video{opacity:0!important;transition:opacity 2.8s cubic-bezier(.4,0,.2,1)!important}
 .mia.alive .pv video{opacity:1!important}
-.mia-snd{position:absolute;z-index:4;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;padding:10px 16px;border:0;border-radius:999px;background:rgba(11,11,10,.72);color:#f2f1ee;font:500 14px/1 var(--sans);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.mia.alive .mia-snd{opacity:1;pointer-events:auto}
+.mia-snd{position:absolute;z-index:4;left:50%;bottom:52px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 11px;border:0;border-radius:999px;background:rgba(11,11,10,.38);color:#f2f1ee;font:500 11px/1 var(--sans);letter-spacing:.02em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mia.alive .mia-snd{opacity:.85;pointer-events:auto}.mia.alive .mia-snd:hover{opacity:1}
 .mia-snd .m-on,.mia.sound .mia-snd .m-off{display:none}.mia.sound .mia-snd .m-on{display:inline}
 .mia-snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.mia-snd .eq i{width:2px;height:4px;background:currentColor}.mia.sound .mia-snd .eq i{animation:eq .9s ease-in-out infinite alternate}.mia.sound .mia-snd .eq i:nth-child(2){animation-delay:.2s}.mia.sound .mia-snd .eq i:nth-child(3){animation-delay:.4s}.mia.sound .mia-snd .eq i:nth-child(4){animation-delay:.1s}
 @keyframes eq{to{height:12px}}
-.mia-snd{left:auto;right:24px;bottom:auto;top:96px}
-@media (max-width:699px){.mia-snd{right:20px;top:92px}}
+@media (max-width:699px){.mia-snd{bottom:92px}
+ .mia picture,.mia .pv{top:64px!important}}
 /* the film keeps its own scene; every edge dissolves slowly into the page white, no hard frame */
 @media (min-width:700px){
  .mia{container-type:size}
@@ -1553,11 +1553,10 @@ const mark=()=>{const s=!v.muted;box.classList.toggle('sound',s);btn&&btn.setAtt
 const go=()=>{if(still()||!vis||document.hidden)return;if(!v.src){v.src=sm.matches?v.dataset.srcSm:v.dataset.src;v.load()}
  if(!heard)v.muted=false;
  const p=v.play();if(p&&p.catch)p.catch(()=>{if(!v.muted){v.muted=true;mark();v.play().catch(()=>{})}});mark()};
-const loud=(restart)=>{heard=true;v.muted=false;if(restart)v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{});mark()};
+const loud=(restart)=>{heard=true;v.muted=false;if(restart)v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{heard=false;v.muted=true;mark();v.play().catch(()=>{});on()});mark()};
 btn&&btn.addEventListener('click',e=>{e.stopPropagation();if(v.muted)loud(true);else{v.muted=true;mark()}});
 const first=e=>{if(heard){off();return}if(btn&&btn.contains(e.target))return;if(v.muted&&vis&&box.classList.contains('alive')){off();loud(true)}};
-const off=()=>['pointerdown','keydown','touchstart'].forEach(k=>removeEventListener(k,first,true));
-['pointerdown','keydown','touchstart'].forEach(k=>addEventListener(k,first,true));
+const EV=['click','touchend','pointerup','keydown'];const off=()=>EV.forEach(k=>removeEventListener(k,first,true));const on=()=>EV.forEach(k=>addEventListener(k,first,true));on();
 v.addEventListener('playing',()=>{box.classList.add('alive');if(!v.muted)heard=true;mark()});
 v.addEventListener('pause',()=>duck(false));
 v.addEventListener('ended',()=>{box.classList.remove('alive');v.muted=true;mark();clearTimeout(t0);t0=setTimeout(()=>{v.currentTime=0;go()},6000)});
