@@ -27,11 +27,11 @@
 <link rel="preload" as="image" href="img/c/mia-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@20,400;20,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f2f1ee;--graphite:#e9e8e4;--paper:#0b0b0a;--concrete:#8c8a85;--stone:#5d5b57;--line:rgba(11,11,10,.14);--line-d:rgba(11,11,10,.14);
---serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-/* one type system: Source Serif 4 in its normal text cut (optical size fixed at 20, never the tall display cut) for titles 400/500 + Hanken Grotesk for text, labels and controls 400/500/600. Stretched or elongated display cuts are forbidden (2026-12-10). Ten sizes. No mono, no thin weights, no letterspaced micro-type */
+--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+/* one type system: Playfair Display, the editorial serif approved for Miami iX headlines (2026-12-01), at its natural width for titles 400/500 + Hanken Grotesk for text, labels and controls 400/500/600. Stretched or elongated display cuts are forbidden (2026-12-10). Ten sizes. No mono, no thin weights, no letterspaced micro-type */
 --d0:clamp(60px,6.6vw,108px);--d1:clamp(44px,5.4vw,88px);--d2:clamp(36px,4.2vw,68px);--t1:clamp(28px,2.8vw,46px);--t2:clamp(22px,1.8vw,30px);--t3:clamp(19px,1.45vw,22px);--lede:clamp(17px,1.3vw,20px);--body:17px;--small:15px;--label:13px;
 --soft:#3c3b38;--mute:#5d5b57;
 --sa:max(env(safe-area-inset-left),env(safe-area-inset-right));--gut:max(clamp(20px,5vw,72px),calc(var(--sa) + 14px));--ease:cubic-bezier(.22,.61,.36,1)}
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--sans);font-size:var(--label);font-weight:500;letter-spacing:.01em;line-height:1.35}
 .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 h1,h2,h3,h4,b,strong{font-weight:500}
-h1,h2,h3,.serif{font-optical-sizing:none;font-variation-settings:"opsz" 20;font-kerning:normal}
+h1,h2,h3,.serif{font-optical-sizing:none;font-stretch:normal;font-synthesis:none;font-kerning:normal}
 
 /* header */
 #hdr{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:calc(22px + env(safe-area-inset-top)) var(--gut) 22px;transition:background .5s var(--ease),padding .5s var(--ease),color .4s}
@@ -299,7 +299,7 @@ html.calm .sweep{display:none}
 .vx-id{padding-bottom:clamp(8px,2vh,26px);min-width:0}
 .vx-live{display:flex;align-items:center;gap:10px;color:#1f1e1c}
 .vx-live i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:live 2.6s ease-in-out infinite}
-.vx-n{margin-top:22px;font-family:var(--serif);font-weight:400;font-size:var(--d0);line-height:.95;letter-spacing:-.025em}
+.vx-n{margin-top:22px;font-family:var(--serif);font-weight:400;font-size:var(--d0);line-height:1;letter-spacing:-.01em}
 .vx-role{margin-top:14px;color:var(--soft);font-size:15px}
 .vx-p{margin-top:28px;max-width:34ch;color:var(--soft);font-size:var(--body);line-height:1.6}
 .vx-langs{margin-top:22px;color:var(--mute)}
