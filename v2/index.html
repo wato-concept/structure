@@ -27,11 +27,11 @@
 <link rel="preload" as="image" href="img/c/mia-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f2f1ee;--graphite:#e9e8e4;--paper:#0b0b0a;--concrete:#8c8a85;--stone:#5d5b57;--line:rgba(11,11,10,.14);--line-d:rgba(11,11,10,.14);
---serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-/* one type system: Source Serif 4 (display and titles, 400/500, optical sizes) + Hanken Grotesk (text, labels and controls, 400/500/600). Ten sizes. No mono, no thin weights, no letterspaced micro-type */
+--serif:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+/* one type system: Hanken Grotesk for everything (titles 400/500, text, labels and controls 400/500/600). No serif display: stretched-looking display fonts are forbidden (2026-12-10). Ten sizes. No mono, no thin weights, no letterspaced micro-type */
 --d0:clamp(60px,6.6vw,108px);--d1:clamp(44px,5.4vw,88px);--d2:clamp(36px,4.2vw,68px);--t1:clamp(28px,2.8vw,46px);--t2:clamp(22px,1.8vw,30px);--t3:clamp(19px,1.45vw,22px);--lede:clamp(17px,1.3vw,20px);--body:17px;--small:15px;--label:13px;
 --soft:#3c3b38;--mute:#5d5b57;
 --sa:max(env(safe-area-inset-left),env(safe-area-inset-right));--gut:max(clamp(20px,5vw,72px),calc(var(--sa) + 14px));--ease:cubic-bezier(.22,.61,.36,1)}
@@ -130,14 +130,14 @@ opacity:0;transition:opacity 1.8s var(--ease)}
 #architecture .stage{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw;padding:0 var(--gut) 0 calc(var(--gut) * 1.4)}
 .principles .ch{color:var(--stone);margin-bottom:44px}
 /* editorial grid: numbers under the label's rule, every line of every phrase on the label's text axis (28px rule + 14px gap) */
-.principles{--fs:var(--d2);--ax:42px;--capT:.212;--numT:1.8px}
+.principles{--fs:var(--d2);--ax:42px;--capT:.16;--numT:1.8px}
 .principles ol{list-style:none;display:grid;row-gap:calc(var(--fs) * .36)}
 .principles li{display:grid;grid-template-columns:var(--ax) minmax(0,1fr);align-items:start;font-family:var(--serif);font-weight:400;font-size:var(--fs);line-height:1.08;letter-spacing:-.018em;color:rgba(11,11,10,.16);transition:color .7s var(--ease)}
 /* each principle ends on its keyword: profession. / tool. / product. on the second line, in every language */
 .principles .kw{display:block}
 .principles li.on{color:var(--ink)}
 .principles li.done{color:rgba(11,11,10,.42)}
-/* the numeral's top meets the cap height of the first line (Source Serif 4 cap top .212em below a 1.08 line box; Hanken Grotesk 600 digit top 1.8px inside a 13px line). Recompute if the fonts change */
+/* the numeral's top meets the cap height of the first line (Hanken Grotesk cap top .16em below a 1.08 line box; Hanken Grotesk 600 digit top 1.8px inside a 13px line). Recompute if the fonts change */
 .principles li>span:first-child{font-family:var(--sans);font-size:var(--label);font-weight:600;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;padding-top:calc(var(--fs) * var(--capT) - var(--numT));color:var(--stone)}
 .principles .post{margin-top:calc(var(--fs) * .78);margin-left:var(--ax);max-width:44ch;font-size:var(--lede);color:#3c3b38;opacity:calc((var(--ap,0) - .64) * 6);transform:translateY(calc(max(0, .8 - var(--ap,0)) * 40px))}
 .principles .post b{font-weight:500;color:var(--ink)}
@@ -669,7 +669,7 @@ n.textContent='Preview · Live conversation with Mia is available on the product
    </div>
   </div>
   <div class="cue mono" aria-hidden="true"><span data-i="scroll">Scroll</span><i></i></div>
-  <div class="xline" aria-hidden="true"><i></i></div><div class="xpanel" aria-hidden="true"></div>
+  
  </div>
 </section>
 
